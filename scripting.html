@@ -38,5 +38,102 @@
 # 3) run:
 &amp; "C:\Users\user\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" -m pytest -q</code></pre>
 <p><strong>Say the 7 assignment names out loud now. That's your Scripting Languages in 7 breaths.</strong></p>
+<hr>
+<p>&lt;!-- WEEK-BY-WEEK LECTURE NOTES APPENDED --&gt;</p>
+<h1>CSSD 204 — Scripting Languages (Python): Week-by-Week Lecture Notes</h1>
+<p>*Read → type each example yourself and run it → answer the questions → check with the assignments in <code>repos/checked-out/</code>. Each week ≈ 25–30 minutes. The 7 assignments are your lab work; the test files are the rubric.*</p>
+<hr>
+<h2>Week 1 — What is a scripting language? Your first Python program</h2>
+<p><strong>You can:</strong> explain what a scripting language is; run a Python program; use print() and input().</p>
+<ul><li>A <strong>scripting language</strong> is an interpreted language used to automate tasks and glue systems together (Python, JavaScript, PHP…). The interpreter runs your source directly (no separate compile step).</li><li><strong>Program</strong> = sequence of instructions. Run: <code>python file.py</code> or interactively in the REPL.</li><li><strong>Output:</strong> <code>print("Hello, world!")</code> writes a line to the screen.</li><li><strong>Input:</strong> <code>name = input("Your name: ")</code> shows a prompt and reads a line as a <strong>string</strong>.</li><li><strong>Variables:</strong> <code>name = "Ama"</code> stores a value under a name.</li><li><strong>Comments:</strong> <code># this is a comment</code> (the interpreter ignores it).</li><li><strong>Syntax matters:</strong> Python uses <strong>indentation</strong> (4 spaces) to group blocks — no braces.</li></ul>
+<p><strong>Example:</strong></p>
+<pre><code>name = input("Full name: ")
+print("Hello", name)</code></pre>
+<p><strong>Exam Q:</strong> What is a scripting language? <strong>A:</strong> an interpreted programming language used to automate tasks — the code is executed directly by an interpreter rather than compiled to machine code.</p>
+<hr>
+<h2>Week 2 — Data types, variables and operators</h2>
+<p><strong>You can:</strong> use the basic types, convert between them, and write expressions.</p>
+<ul><li><strong>Types:</strong> <code>int</code> (5), <code>float</code> (3.14), <code>str</code> ("hi"), <code>bool</code> (True/False), <code>list</code>, <code>tuple</code>, <code>dict</code>, <code>set</code>, <code>None</code>.</li><li><strong>Assignment:</strong> <code>x = 10</code>; short forms <code>x += 1</code>.</li><li><strong>Arithmetic:</strong> <code>+ - * / % ** //</code> — <code>/</code> gives float, <code>//</code> floor division (7//2=3), <code>%</code> remainder (7%2=1), <code>**</code> power.</li><li><strong>Comparison:</strong> <code>== != &gt; &lt; &gt;= &lt;=</code> → bool.</li><li><strong>Logical:</strong> <code>and or not</code>. <strong>Membership:</strong> <code>in</code>, <code>not in</code>.</li><li><strong>Conversion:</strong> <code>int("5")</code>, <code>float("3.14")</code>, <code>str(5)</code>, <code>bool(0)</code>.</li><li><strong>f-strings:</strong> <code>print(f"Hello {name}, you scored {score}")</code>.</li><li><strong>Input is always a string</strong> → convert: <code>age = int(input("Age: "))</code>.</li></ul>
+<p><strong>Example:</strong> <code>total = int(input("Price: ")) * 2</code> → double the price. <strong>Exam Q:</strong> What is the difference between <code>//</code> and <code>/</code>? <strong>A:</strong> <code>/</code> gives a float (true division); <code>//</code> floors the result to an integer (7/2=3.5, 7//2=3).</p>
+<hr>
+<h2>Week 3 — Conditionals</h2>
+<p><strong>You can:</strong> write if/elif/else with comparison and logical operators.</p>
+<pre><code>if mark &gt;= 80:
+    grade = "A"
+elif mark &gt;= 70:
+    grade = "B"
+elif mark &gt;= 60:
+    grade = "C"
+else:
+    grade = "F"</code></pre>
+<ul><li>Only the first true branch runs.</li><li><strong>Indentation</strong> defines the block.</li><li>Combine conditions with <code>and</code>/<code>or</code>/<code>not</code>; chain comparisons <code>0 &lt;= age &lt;= 120</code>.</li><li><strong>Ternary:</strong> <code>status = "pass" if mark &gt;= 50 else "fail"</code>.</li><li><strong>Truthiness:</strong> 0, "", None, [] are false; everything else true.</li><li><strong>Common mistake:</strong> using <code>=</code> (assignment) instead of <code>==</code> (comparison); using <code>elif</code> order wrongly.</li></ul>
+<p><strong>Example (Zeller-style):</strong> map month name to number: <code>if month == "January": m = 13; year -= 1</code> etc. <strong>Exam Q:</strong> Write code that prints "even" or "odd" for number n. <strong>A:</strong> <code>print("even" if n % 2 == 0 else "odd")</code>.</p>
+<hr>
+<h2>Week 4 — Loops</h2>
+<p><strong>You can:</strong> write for and while loops, use range(), break/continue and nested loops.</p>
+<pre><code>for i in range(5):      # 0 1 2 3 4
+    print(i)
+for i in range(1, 10, 2):  # 1 3 5 7 9
+    print(i)
+i = 0
+while i &lt; 5:
+    print(i); i += 1</code></pre>
+<ul><li><strong>for</strong> iterates over a sequence (list, string, range, file lines).</li><li><strong>while</strong> repeats while a condition is true — make sure something changes to avoid infinite loop.</li><li><strong>break</strong> exits the loop; <strong>continue</strong> skips to the next iteration.</li><li><strong>Accumulator pattern:</strong> total = 0; for x in nums: total += x.</li><li><strong>nested loops:</strong> for i in range(n): for j in range(i): count += 1.</li><li><strong>enumerate:</strong> <code>for i, v in enumerate([10,20]): ...</code> gives index and value.</li></ul>
+<p><strong>Example:</strong> sum 1..10: <code>s=0; for i in range(1,11): s+=i; print(s) # 55</code> <strong>Exam Q:</strong> What is the output of <code>for i in range(3): for j in range(2): print(i,j)</code>? <strong>A:</strong> prints each pair: (0,0),(0,1),(1,0),(1,1),(2,0),(2,1) — 6 lines.</p>
+<hr>
+<h2>Week 5 — Functions, scope and modules</h2>
+<p><strong>You can:</strong> define functions with parameters and return; explain scope; import modules.</p>
+<pre><code>def add(a, b):
+    return a + b
+
+def greet(name, greeting="Hello"):
+    return f"{greeting}, {name}!"
+
+result = add(2, 3)          # 5
+print(greet("Ama"))         # Hello, Ama!
+print(greet("Ama", greeting="Hi"))</code></pre>
+<ul><li><strong>Parameters</strong> receive arguments; <strong>return</strong> sends a value back (no return → None).</li><li><strong>Default argument</strong> (must be after non-default ones); <strong>keyword arguments</strong> <code>greet(name="Ama")</code>.</li><li><strong>Scope:</strong> variables inside a function are local; global variables are outside; avoid modifying globals (use <code>global</code> only if necessary).</li><li><strong>Modules:</strong> <code>import math; math.sqrt(9)</code>; <code>from math import sqrt</code>; <code>import random; random.choice(["rock","paper"])</code>.</li><li><strong>if __name__ == "__main__":</strong> runs code only when the script is executed directly (not when imported).</li></ul>
+<p><strong>Example:</strong> rock-paper-scissors needs <code>get_input</code>, <code>play_rounds</code>, <code>get_computer_choice</code>, <code>get_result</code>, <code>print_results</code> (function decomposition). <strong>Exam Q:</strong> What is the difference between a function's parameters and its return value? <strong>A:</strong> parameters are the inputs passed in; the return value is the result sent back to the caller (no return → None).</p>
+<hr>
+<h2>Week 6 — Strings and lists</h2>
+<p><strong>You can:</strong> use string methods, list operations, slicing and comprehensions.</p>
+<ul><li><strong>Strings:</strong> <code>s = "Kofi Annan"</code>; <code>len(s)</code>, <code>s.upper()</code>, <code>s.lower()</code>, <code>s.strip()</code>, <code>s.split()</code> → <code>['Kofi','Annan']</code>, <code>s.replace("a","o")</code>, <code>s.startswith("K")</code>, <code>"K" in s</code>, <code>s[0]</code> first char, <code>s[-1]</code> last, <code>s[0:4]</code> slice, <code>s[::-1]</code> reverse.</li><li><strong>Initials:</strong> <code>"".join(part[0].upper() for part in name.split())</code>.</li><li><strong>Lists:</strong> <code>a = [3,1,2]</code>; <code>a.append(x)</code>, <code>a.extend([...])</code>, <code>a.insert(i,x)</code>, <code>a.pop()</code>, <code>a.remove(x)</code>, <code>a.sort()</code>, <code>len(a)</code>, <code>sum(a)</code>, <code>x in a</code>, slicing <code>a[1:3]</code>, <code>a[::-1]</code>.</li><li><strong>List comprehension:</strong> <code>[x*x for x in range(5)]</code> → [0,1,4,9,16]; with filter <code>[x for x in a if x&gt;2]</code>.</li><li><strong>Mutation:</strong> lists are mutable — sort()/append() change the list in place.</li><li><strong>String immutability:</strong> strings can't be changed in place; methods return new strings.</li></ul>
+<p><strong>Example:</strong> <code>name = "Kofi Annan"; initials = "".join(p[0].upper() for p in name.split()); print(initials) # KA</code> <strong>Exam Q:</strong> What does <code>"hello"[1:3]</code> return? <strong>A:</strong> "el" (indices 1 and 2, stop is exclusive).</p>
+<hr>
+<h2>Week 7 — Tuples, dictionaries and sets</h2>
+<p><strong>You can:</strong> choose the right collection; use dicts and sets.</p>
+<ul><li><strong>Tuple</strong> <code>(1, 2, 3)</code> — immutable, ordered; unpack <code>a, b = t</code>.</li><li><strong>List</strong> <code>[1,2,3]</code> — mutable, ordered.</li><li><strong>Dictionary</strong> <code>{"name": "Ama", "age": 20}</code> — key→value; access <code>d["name"]</code>, safe <code>d.get("x")</code> (None if missing), <code>d["x"]=1</code>, <code>"name" in d</code>, <code>d.keys()</code>, <code>d.values()</code>, <code>d.items()</code>, <code>for k in d: ...</code>.</li><li><strong>Set</strong> <code>{1,2,3}</code> — unordered, no duplicates; <code>add</code>, <code>remove</code>, union <code>|</code>, intersection <code>&amp;</code>, difference <code>-</code>.</li><li><strong>Nested data:</strong> list of dicts <code>[{"name":"a","score":2}, ...]</code>; sort with <code>sorted(items, key=lambda x: x["score"])</code>.</li><li><strong>Choosing:</strong> need order and change → list; fixed record → tuple; key lookup → dict; uniqueness/membership → set.</li></ul>
+<p><strong>Example:</strong> tally words: <code>counts = {}; for w in words: counts[w] = counts.get(w, 0) + 1</code>. <strong>Exam Q:</strong> How do you safely access a dictionary key that may not exist? <strong>A:</strong> use <code>d.get("key")</code> (returns None or a default you pass) instead of <code>d["key"]</code> (raises KeyError).</p>
+<hr>
+<h2>Week 8 — File input/output</h2>
+<p><strong>You can:</strong> open, read and write files safely; parse text.</p>
+<pre><code>with open("data.txt", "r") as f:
+    for line in f:
+        line = line.strip()
+        print(line)
+with open("out.txt", "w") as f:
+    f.write("hello\n")</code></pre>
+<ul><li>Modes: <code>"r"</code> read (default), <code>"w"</code> write (overwrites), <code>"a"</code> append, <code>"x"</code> create new; add <code>b</code> for binary (<code>"rb"</code>).</li><li><strong>with</strong> closes the file automatically (even if an error occurs) — always use it.</li><li><code>read()</code> returns the whole file string; <code>readline()</code> one line; <code>readlines()</code> a list of lines.</li><li><strong>Parsing a CSV-like file:</strong> <code>parts = line.strip().split(",")</code>; convert numbers <code>int(parts[2])</code>.</li><li><strong>team_wins assignment:</strong> read the file given on input, split each line, find games with the team name (exact matching!), count wins; print the exact required messages when the file doesn't exist or the team isn't found.</li></ul>
+<p><strong>Example:</strong> count words: <code>words = open("x.txt").read().split(); print(len(words))</code> <strong>Exam Q:</strong> Why use <code>with open(...) as f:</code> instead of <code>f = open(...)</code> + <code>f.close()</code>? <strong>A:</strong> <code>with</code> guarantees closing the file automatically when the block exits, even if an exception occurs.</p>
+<hr>
+<h2>Week 9 — Errors, exceptions and testing</h2>
+<p><strong>You can:</strong> handle exceptions; read a traceback; write/run tests.</p>
+<pre><code>try:
+    n = int(input("Number: "))
+    print(10 / n)
+except ValueError:
+    print("Not a number")
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+else:
+    print("ok")
+finally:
+    print("done")</code></pre>
+<ul><li><strong>Exception</strong> = error at runtime (ValueError, TypeError, ZeroDivisionError, KeyError, IndexError, FileNotFoundError).</li><li><strong>try/except</strong> catches; <strong>else</strong> runs if no exception; <strong>finally</strong> always runs.</li><li>Don't write bare <code>except:</code> (hides bugs); catch specific ones.</li><li><strong>Reading tracebacks:</strong> last line = error type + message, trace shows the call path.</li><li><strong>Testing:</strong> the course's tests are <code>*_test.py</code> files (pytest/unittest) checking exact outputs and function names. <code>python -m pytest</code> or <code>python -m unittest</code>.</li><li><strong>assert</strong> in tests: <code>assert add(2,3) == 5</code>.</li><li><strong>Debugging:</strong> print values, read the error, check types (str vs int), check indentation.</li></ul>
+<p><strong>Exam Q:</strong> What is the difference between a syntax error and a runtime exception? <strong>A:</strong> a syntax error means the code cannot be parsed at all (found before running); a runtime exception happens during execution (e.g. ZeroDivisionError) and can be caught with try/except.</p>
+<hr>
+<h2>Week 10 — The 7 assignments (CSSD 204) walkthrough</h2>
+<ul><li><strong>A1 initials:</strong> read full name, print initials in uppercase. Key: <code>name.split()</code> → for each word take <code>[0].upper()</code>; join with <code>"".join(...)</code>.</li><li><strong>A2 easter_date:</strong> the anonymous Gregorian algorithm — integer maths only: <code>lunar_cycle = y % 19; century = y // 100; …</code>; output the month and day. Copy the reference formula from the test file.</li><li><strong>A3 zeller:</strong> Zeller's congruence — convert month names to numbers; <strong>January = 13, February = 14 of the previous year</strong>; compute <code>w = (d + (13*(m+1))//5 + y + y//4 + y//400 - y//100) % 7</code>; map 0–6 → Saturday–Friday.</li><li><strong>A4 dice/craps:</strong> read seed and number of rounds; use <code>random.seed(seed)</code>; simulate rolls with <code>random.randint(1,6)</code>; follow the exact prompts/messages in the test.</li><li><strong>A5 rps:</strong> six functions required: <code>main, get_input, play_rounds, get_computer_choice, get_result, print_results</code>; computer choice via <code>random.choice</code>; print exactly what the tests expect.</li><li><strong>A6 team_wins:</strong> read the data file; missing file → the exact "does not exist" message; team not found → the exact "did not appear" message; count wins; print the result line.</li><li><strong>A7 racko:</strong> a full game loop — draw or take discard, replace a card in the rack, keep racks ascending to win; the test asserts the whole transcript so follow the exact prompts and messages.</li></ul>
+<p><strong>Approach for every assignment:</strong> read the <code>*_test.py</code> first (it is the rubric) → write the smallest working function → run the test → fix messages/spacing exactly → handle edge cases (empty input, missing file). <strong>Exam Q:</strong> What is the purpose of the provided <code>*_test.py</code> files? <strong>A:</strong> they are the automated tests that check your program's exact behaviour and output — they show what the marker expects and let you verify your solution (run with pytest/unittest).</p>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

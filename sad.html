@@ -28,5 +28,262 @@
 <h2>Video Start</h2>
 <p><strong>simplilearn "Agile, Scrum, Kanban"</strong> (~2 hr full course, pick the 20 min you need). <strong>CS Dojo "Software Engineering"</strong> for the waterfall/iterative skeleton.</p>
 <p><strong>Say the 6 rows of the model table out loud now. That's your SAD in 6 breaths.</strong></p>
+<hr>
+<p>&lt;!-- WEEK-BY-WEEK LECTURE NOTES APPENDED --&gt;</p>
+<h1>Systems Analysis &amp; Design — Week-by-Week Lecture Notes (10 Weeks)</h1>
+<p><em>How to use these notes: for each week read the explanation, cover the page and explain it out loud in your own words, answer the exam-style questions on paper before checking the model answers, then do the quick self-check. One week ≈ one 25–40 minute sitting. The summary table of the 6 models above is the "map" — these notes are the "territory".</em></p>
+<hr>
+<h2>Week 1 — Introduction: what SAD is, feasibility, scope and the project plan</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>define systems analysis and design and say why it matters;</li><li>describe the phases of the SDLC;</li><li>carry out a feasibility study and list its five dimensions;</li><li>explain scope, scope creep and a project plan.</li></ul>
+<h3>1. The big idea in plain words</h3>
+<p>A software project starts with a <em>problem</em> (a customer needs something) and ends with a <em>working, maintainable system</em>. <strong>Systems analysis</strong> is finding out <em>what</em> the system must do (the problem domain). <strong>Systems design</strong> is deciding <em>how</em> it will do it (the solution). Analysis answers "what?", design answers "how?". Both are done <em>before</em> coding so that the expensive mistakes happen on paper, not in code.</p>
+<p>Why it matters: a defect caught in requirements costs a little to fix; the same defect caught after release can cost 50–100× more because code, tests and training were built on the wrong assumption.</p>
+<h3>2. The SDLC</h3>
+<p>The <strong>software development life cycle (SDLC)</strong> is the set of phases a project moves through:</p>
+<ol><li><strong>Planning</strong> — define the problem, scope, feasibility and initial plan.</li><li><strong>Analysis</strong> — gather and specify requirements (what the system must do).</li><li><strong>Design</strong> — architecture, interfaces, database, modules (how it will do it).</li><li><strong>Implementation / construction</strong> — coding.</li><li><strong>Testing</strong> — check the product against requirements (unit → system → acceptance).</li><li><strong>Deployment</strong> — release to users.</li><li><strong>Maintenance</strong> — fix bugs, adapt to change.</li></ol>
+<p>Some SDLC models run these phases once, strictly in order (Waterfall); others repeat them in loops (Iterative, Spiral, Agile).</p>
+<h3>3. Feasibility study</h3>
+<p>Before committing money, the analyst asks: <em>should we do this project at all?</em> Five dimensions:</p>
+<ul><li><strong>Technical</strong> — can we build it with available technology and skills?</li><li><strong>Economic</strong> — do the benefits exceed the costs? (cost–benefit, ROI, payback period)</li><li><strong>Operational</strong> — will users accept and use it? (change management)</li><li><strong>Legal</strong> — any law/regulatory/privacy constraints? (e.g. data protection)</li><li><strong>Schedule</strong> — can it be delivered in the required time?</li></ul>
+<p>Output: a feasibility report with a recommendation (go / no-go / defer).</p>
+<h3>4. Scope and the project plan</h3>
+<ul><li><strong>Scope</strong> = what is in and what is out of the project. Written explicitly to avoid arguments later.</li><li><strong>Scope creep</strong> = requirements quietly growing during the project. Controlled through change control (every change request assessed for cost/time impact and approved by the sponsor).</li><li><strong>Project plan</strong> lists tasks, <strong>milestones</strong> (points showing progress), deliverables, schedule (often a <strong>Gantt chart</strong>), resources and a <strong>risk register</strong>.</li><li><strong>Stakeholders</strong> = anyone affected by or interested in the project (users, sponsor, management, IT operations, regulators).</li></ul>
+<h3>5. Worked example — "Campus Events Board"</h3>
+<ul><li>Problem: students can't find what's happening on campus.</li><li>Scope IN: create events, browse/search, register interest, admin moderation. OUT: payments, chat.</li><li>Feasibility: technical ✓ (web app, familiar stack); economic ✓ (free hosting + student time); operational ✓ (students already use phones); legal — handle personal data per data-protection policy.</li><li>Plan: 4 weeks: W1 requirements, W2 design + prototype, W3 build, W4 test + deploy.</li></ul>
+<h3>6. Exam-style questions &amp; model answers</h3>
+<p><strong>Q: What is systems analysis and how does it differ from systems design? (4 marks)</strong> A: Analysis is the study of the problem/business need to determine <em>what</em> the system must do — producing requirements (functional and non-functional). Design is the specification of <em>how</em> the system will meet those requirements — architecture, data, interfaces, modules. Analysis answers "what", design answers "how".</p>
+<p><strong>Q: Explain why an error in requirements is more expensive to fix than a coding error. (3 marks)</strong> A: Requirements drive design, code, tests and documentation. If a requirement is wrong, every later artefact is wrong. Fixing it means re-doing analysis, design, code, tests and re-training users — many times the effort of changing one line of code.</p>
+<p><strong>Q: What is a feasibility study? Name its dimensions. (4 marks)</strong> A: A study to decide whether a project is worth doing. Dimensions: technical, economic (cost–benefit), operational, legal and schedule feasibility. Output: a go/no-go recommendation.</p>
+<h3>7. Self-check</h3>
+<ul><li>Can you say the 7 SDLC phases in order? ✍</li><li>Can you name the 5 feasibility dimensions? ✍</li><li>Give one example of scope creep from your own project. ✍</li></ul>
+<hr>
+<h2>Week 2 — Requirements gathering (elicitation)</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>distinguish functional and non-functional requirements;</li><li>choose appropriate elicitation techniques for a situation;</li><li>describe how to conduct an interview;</li><li>explain sampling and why it matters.</li></ul>
+<h3>1. What is a requirement?</h3>
+<p>A <strong>requirement</strong> is a statement of a service the system must provide (functional) or a constraint under which it must operate (non-functional).</p>
+<ul><li><strong>Functional</strong>: "The student can search events by date."</li><li><strong>Non-functional</strong>: "The search must return results within 2 seconds." (performance), "Only admins can delete events" (security), "The interface must be usable on a phone" (usability).</li></ul>
+<h3>2. Elicitation techniques</h3>
+<table><tr><th>Technique</th><th>How it works</th><th>Best for</th><th>Watch out</th></tr>
+<tr><td><strong>Interview</strong></td><td>Talk to stakeholders (structured = fixed questions; unstructured = open discussion)</td><td>Deep detail from key people</td><td>People say what they think they do; interviewer bias</td></tr>
+<tr><td><strong>Questionnaire / survey</strong></td><td>Written set questions to many people</td><td>Many users, general needs, statistics</td><td>Low response rate; no follow-up</td></tr>
+<tr><td><strong>Observation</strong></td><td>Watch users do the job (job shadowing)</td><td>Discovering real workflow, hidden steps</td><td>People change behaviour when watched</td></tr>
+<tr><td><strong>Document analysis</strong></td><td>Study existing forms, reports, manuals, systems</td><td>Existing rules and data structures</td><td>Documents may be out of date</td></tr>
+<tr><td><strong>Prototyping</strong></td><td>Show a mock-up and let users react</td><td>Unclear requirements; UI</td><td>Users may confuse prototype with finished product</td></tr>
+<tr><td><strong>Brainstorming / JAD</strong></td><td>Group session with stakeholders</td><td>Consensus, new ideas</td><td>Needs good facilitation</td></tr>
+<tr><td><strong>Sampling</strong></td><td>Study a representative subset of records/users</td><td>Large population</td><td>Sample must represent the whole</td></tr>
+</table>
+<h3>3. Interviews — practical rules</h3>
+<ul><li>Ask one person at a time, have a clear purpose and list of questions.</li><li>Use <strong>open questions</strong> to explore ("How do you currently organise events?"), <strong>closed</strong> to confirm ("Do you use the current system every day?").</li><li>Listen, don't argue; probe "why?"; summarise what you heard at the end.</li><li>Record minutes; send them for confirmation.</li></ul>
+<h3>4. Sampling (simple)</h3>
+<ul><li><strong>Random</strong>: every member equally likely.</li><li><strong>Stratified</strong>: split population into groups (e.g. by year of study) and sample within each.</li><li><strong>Systematic</strong>: take every k-th item.</li><li><strong>Convenience</strong>: whoever is easy to reach (cheap but biased).</li></ul>
+<p>Bigger and more representative sample → more trustworthy results.</p>
+<h3>5. From findings to requirements</h3>
+<p>Group the findings into themes, then write each as a clear, testable requirement, with a source (who asked), priority (MoSCoW: Must/Should/Could/Won't) and a test idea ("how will we know it is done?"). Review with stakeholders for confirmation.</p>
+<h3>6. Worked example — events board</h3>
+<ul><li>Interviews with 3 organisers → "we need approval before an event appears".</li><li>Survey of 80 students → "filter by today/this week" (top request).</li><li>Observation of the events office → events are approved in a spreadsheet currently.</li></ul>
+<p>Requirements produced: F1 search by date (Must); F2 organiser submits event (Must); F3 admin approves (Must); N1 page loads in &lt; 2 s (Should); N2 mobile-friendly (Must).</p>
+<h3>7. Exam-style questions &amp; model answers</h3>
+<p><strong>Q: Differentiate functional and non-functional requirements with examples. (4 marks)</strong> A: Functional requirements describe <em>what the system does</em> — services the system provides (e.g. "a student can register for an event"). Non-functional requirements describe <em>how well / under what constraints</em> it does it — quality attributes such as performance, security, usability, availability (e.g. "the page loads in under 2 seconds"; "only an admin can delete an event"). Both must be testable.</p>
+<p><strong>Q: A team must understand the needs of 5,000 students and 20 staff for a new portal. Which elicitation technique(s) would you use and why? (5 marks)</strong> A: Survey/questionnaire of the 5,000 students — cheap, reaches many, gives statistics; randomly/statically sampled to keep it representative. Interviews with the 20 staff — richer detail and they have specialised knowledge. Document analysis of existing policies/forms, plus observation of how the portal would be used. Follow up with a prototype to validate the UI.</p>
+<p><strong>Q: What is sampling and why is it needed in requirements gathering? (3 marks)</strong> A: Sampling is selecting a subset of the population to study. It is needed when the population is too large to interview/observe all; careful sampling (random/stratified) makes the findings representative so requirements are not biased to whoever happened to be asked.</p>
+<h3>8. Self-check</h3>
+<ul><li>Give 2 functional + 2 non-functional requirements for a hostel finder. ✍</li><li>Which technique for "I don't know what I need yet"? ✍</li><li>List 3 types of sampling. ✍</li></ul>
+<hr>
+<h2>Week 3 — Requirements specification (the SRS)</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>explain what an SRS is and list its characteristics;</li><li>write good requirements (clear, testable, unambiguous);</li><li>explain traceability;</li><li>explain how to validate requirements.</li></ul>
+<h3>1. What is an SRS?</h3>
+<p>The <strong>Software Requirements Specification</strong> is the agreed document that states what the system must do and the constraints it must obey. It is the contract between customer and developer — the baseline for design, coding and testing.</p>
+<p><strong>Characteristics of a good SRS</strong> (IEEE 830):</p>
+<ul><li><strong>Complete</strong> — nothing important is missing;</li><li><strong>Consistent</strong> — no contradictions;</li><li><strong>Unambiguous</strong> — one interpretation only;</li><li><strong>Verifiable</strong> — each requirement can be tested;</li><li><strong>Traceable</strong> — each item can be linked to its source and to design/code/tests;</li><li><strong>Modifiable / prioritised</strong> — easy to change in a controlled way.</li></ul>
+<h3>2. A typical structure</h3>
+<ol><li>Introduction (purpose, scope, definitions).</li><li>Overall description (context, users, constraints).</li><li>Functional requirements.</li><li>External interface requirements (UI, hardware, software, communications).</li><li>Non-functional requirements (performance, security, usability, reliability).</li><li>Priorities, assumptions, dependencies.</li><li>Acceptance criteria / appendix.</li></ol>
+<h3>3. Writing good requirements</h3>
+<p>A good requirement is <strong>specific, measurable and testable</strong>. Compare:</p>
+<ul><li>Bad: "The system must be fast." → Good: "Search results must appear within 2 seconds for 1,000 events."</li><li>Bad: "The system must handle users well." → Good: "The system must support 200 concurrent users without errors."</li></ul>
+<p>Use "shall / must" for mandatory, avoid vague words like "user-friendly", "fast", "many".</p>
+<h3>4. Traceability</h3>
+<p>A <strong>requirements traceability matrix (RTM)</strong> links each requirement to its source, design element, code module and test case. It proves nothing was dropped and helps when a requirement changes: you can see exactly which code and tests are affected.</p>
+<p>Example rows: REQ-01 "student registers for event" → Source: interview S2 → Design: Use case Register → Code: registration.js → Test: TC-12.</p>
+<h3>5. Verifying and validating requirements</h3>
+<ul><li><strong>Verification</strong> (is it written correctly?) — reviews, inspections, walkthroughs of the SRS with developers/testers.</li><li><strong>Validation</strong> (is it the right requirement?) — reviews with the customer, prototypes, <strong>UAT</strong>.</li></ul>
+<h3>6. Exam-style questions &amp; model answers</h3>
+<p><strong>Q: List five characteristics of a good SRS. (5 marks)</strong> A: Complete, consistent, unambiguous, verifiable, traceable. (Also acceptable: modifiable, prioritised, ranked for importance/stability.)</p>
+<p><strong>Q: Explain what the SRS is used for. (3 marks)</strong> A: It is the agreed statement of requirements — the basis for design, implementation and test planning; it is the contract between customer and developers and a reference during acceptance testing and change control.</p>
+<p><strong>Q: Rewrite "the system should be user friendly" as a testable requirement. (2 marks)</strong> A: e.g. "A first-time user must be able to find and register for an event in no more than five clicks, with no training." (measurable and testable).</p>
+<h3>7. Self-check</h3>
+<ul><li>Name 5 SRS characteristics. ✍</li><li>Why is "fast" a bad requirement? ✍</li><li>What does the RTM link together? ✍</li></ul>
+<hr>
+<h2>Week 4 — The Waterfall model</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>describe the phases and phase gates of Waterfall;</li><li>give its strengths and weaknesses;</li><li>say when Waterfall is the right choice;</li><li>compare it to Agile.</li></ul>
+<h3>1. The model</h3>
+<p>Waterfall is the <strong>sequential</strong> lifecycle: each phase is completed and signed off before the next starts: Requirements → Analysis/Specification → Design → Implementation (coding) → Testing → Deployment → Maintenance. Each phase has <strong>entry/exit criteria</strong> (a "phase gate" review). Work does not go back except by a formal change or a defect in review.</p>
+<p>Diagram (read top to bottom):</p>
+<pre><code>Requirements
+   ↓
+Design
+   ↓
+Implementation
+   ↓
+Testing
+   ↓
+Deployment
+   ↓
+Maintenance</code></pre>
+<h3>2. Pros and cons</h3>
+<p><strong>Strengths:</strong> simple to understand and manage; heavy documentation at each phase; clear milestones; easy to audit; good when requirements won't change (fixed contracts). <strong>Weaknesses:</strong> customer sees a working product only at the end; late changes expensive; testing comes late so defects are found late; risk surfaces at the end.</p>
+<p><strong>When to use:</strong> fixed, well-understood, stable requirements; regulatory/safety-critical sectors; short projects; clear contract.</p>
+<h3>3. Waterfall vs Agile (comparison)</h3>
+<table><tr><th>Aspect</th><th>Waterfall</th><th>Agile</th></tr>
+<tr><td>Requirements</td><td>fixed up-front</td><td>emerge/change each sprint</td></tr>
+<tr><td>Delivery</td><td>one big release at the end</td><td>frequent small releases</td></tr>
+<tr><td>Customer involvement</td><td>mainly at start and end</td><td>continuous (each sprint)</td></tr>
+<tr><td>Documentation</td><td>extensive</td><td>lean</td></tr>
+<tr><td>Change</td><td>expensive</td><td>welcomed</td></tr>
+<tr><td>Risk</td><td>high; found late</td><td>lower; tested every iteration</td></tr>
+<tr><td>Best for</td><td>fixed scope, regulated</td><td>uncertain/evolving needs</td></tr>
+</table>
+<h3>4. Worked example</h3>
+<p>Building a payroll system with legally fixed rules and audit requirements → Waterfall is a good fit: requirements are known, rules won't change mid-project, documentation is needed for audit.</p>
+<h3>5. Exam-style questions &amp; model answers</h3>
+<p><strong>Q: Compare Waterfall and Agile across four dimensions. (5 marks)</strong> A: (1) Requirements: Waterfall fixes them up front, Agile evolves them every sprint. (2) Delivery: Waterfall ships once at the end, Agile ships working software every 2–4 weeks. (3) Customer involvement: Waterfall mainly at start/end, Agile continuously (review each sprint). (4) Change/risk: Waterfall treats change as costly and discovers risk late; Agile welcomes change and lowers risk via frequent testing/feedback. Choose Waterfall when scope is fixed/regulated; Agile when requirements are uncertain.</p>
+<p><strong>Q: Why are late changes expensive in Waterfall? (3 marks)</strong> A: Because each phase depends on the previous one and everything is documented between them; a change to requirements forces rework of design, code, tests and documentation already completed — and by the end the customer has seen no working product to catch the problem earlier.</p>
+<h3>6. Self-check</h3>
+<ul><li>Draw the Waterfall phases from memory. ✍</li><li>Give one project where Waterfall is appropriate and say why. ✍</li><li>Give one weakness of Waterfall. ✍</li></ul>
+<hr>
+<h2>Week 5 — The Iterative model</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>explain how iterative development differs from Waterfall;</li><li>describe what happens in each iteration;</li><li>give pros/cons and when to use it.</li></ul>
+<h3>1. The model</h3>
+<p>The Iterative model runs the lifecycle phases in <strong>loops</strong>: build a small working version, get feedback, refine, repeat. Each iteration is a mini-project (analysis → design → build → test) that produces a <strong>working increment</strong> which the customer can review.</p>
+<pre><code>Iteration 1: [analyse → design → build → test] → v0.1 + feedback
+Iteration 2: [analyse → design → build → test] → v0.2 + feedback
+Iteration 3: ...                          → v1.0</code></pre>
+<p>Related: <strong>incremental</strong> delivery adds a piece of functionality each time (deliver in chunks); iterative delivery improves the same product through cycles. Often combined ("iterative and incremental").</p>
+<h3>2. Strengths and weaknesses</h3>
+<p><strong>Strengths:</strong> early working software and feedback; requirements can be discovered as you go; high-risk areas handled early; testing continuous; easier to adapt to change. <strong>Weaknesses:</strong> without a clear stop rule / iteration goal it can go on forever; architecture may suffer if not designed globally; needs customer availability; more management.</p>
+<p><strong>When to use:</strong> unclear or changing requirements; new domains; building a product whose needs will be learned through use.</p>
+<h3>3. Worked example — campus events board (3 iterations)</h3>
+<ul><li>Iter 1: browse a list of events (mock data) → feedback: "we need search/filter".</li><li>Iter 2: add create event + search → feedback: "needs admin approval".</li><li>Iter 3: add admin approval + notifications → release.</li></ul>
+<p>Each iteration ends with a review and a decision on what goes into the next.</p>
+<h3>4. Exam-style question &amp; model answer</h3>
+<p><strong>Q: Explain how the Iterative model differs from Waterfall and give one benefit and one risk. (5 marks)</strong> A: Waterfall runs the phases once in strict sequence and delivers only at the end; Iterative repeats the phases in short cycles producing a working increment each time, with customer feedback between cycles. Benefit: early feedback reduces the risk of building the wrong thing and changes are cheaper. Risk: without a clear stop rule the project can continue endlessly, and a poorly-designed overall architecture may be hard to evolve.</p>
+<h3>5. Self-check</h3>
+<ul><li>What does each iteration produce? ✍</li><li>Why does iterative reduce risk? ✍</li></ul>
+<hr>
+<h2>Week 6 — The Spiral model</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>describe the spiral's four quadrants/loops;</li><li>explain why it is "risk-driven";</li><li>state when it should be used.</li></ul>
+<h3>1. The model (Boehm)</h3>
+<p>The Spiral model is <strong>iterative + explicit risk analysis</strong>. The project moves outwards in spirals; each loop has four quadrants:</p>
+<ol><li><strong>Determine objectives, alternatives and constraints</strong> — what do we want this loop, what options exist, what limits us?</li><li><strong>Identify and resolve risks</strong> — analyse risk; build a prototype or do research to reduce the biggest risk.</li><li><strong>Develop and test the next-level product</strong> — build the increment.</li><li><strong>Plan the next iteration</strong> — review results; plan the next spiral.</li></ol>
+<pre><code>        objectives/alternatives        risk analysis/resolution
+              \                        /
+               \                      /
+    plan next ←  SPIRAL (loop by loop)  → develop &amp; test
+               /                      \
+              /                        \
+        review/plan                     prototype</code></pre>
+<h3>2. Why "risk-driven"?</h3>
+<p>Each loop starts by asking "what is the biggest risk now?" and resolves it before building. So expensive unknowns (performance, safety, new technology) are attacked early instead of at the end.</p>
+<p><strong>When to use:</strong> large, expensive, high-risk or safety-critical projects (medical devices, aerospace, complex new technology). <strong>Weaknesses:</strong> expensive and complex; requires risk-analysis skill and experience; can be overkill for small projects.</p>
+<h3>3. Compare: Waterfall vs Iterative vs Spiral</h3>
+<ul><li>Waterfall: risk appears at the end; no explicit risk step.</li><li>Iterative: loops for feedback, but no formal risk step.</li><li>Spiral: loops + formal risk analysis in every loop → risk managed explicitly.</li></ul>
+<h3>4. Worked example</h3>
+<p>Medical-device software: loop 1 prototype sensor accuracy (biggest risk) → loop 2 prototype alarm timing → loop 3 full prototype with regulatory review → …</p>
+<h3>5. Exam-style question &amp; model answer</h3>
+<p><strong>Q: Explain why the Spiral model is described as risk-driven. (3 marks)</strong> A: Every loop begins with explicit risk analysis/identification and a prototype or research activity to resolve the highest risk before development proceeds. Thus risk drives the order of the work and the biggest risks are addressed first — unlike Waterfall where risk emerges at the end.</p>
+<h3>6. Self-check</h3>
+<ul><li>Name the four quadrants of a spiral loop. ✍</li><li>When would you choose Spiral over Iterative? ✍</li></ul>
+<hr>
+<h2>Week 7 — Agile</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>state the Agile manifesto values;</li><li>explain the main Agile principles;</li><li>compare Agile with traditional plan-driven methods;</li><li>describe common Agile practices.</li></ul>
+<h3>1. What is Agile?</h3>
+<p>Agile is a <strong>mindset/framework of values and principles</strong> for iterative, collaborative delivery of working software (Agile Manifesto, 2001).</p>
+<p><strong>Four values:</strong></p>
+<ol><li><strong>Individuals and interactions</strong> over processes and tools.</li><li><strong>Working software</strong> over comprehensive documentation.</li><li><strong>Customer collaboration</strong> over contract negotiation.</li><li><strong>Responding to change</strong> over following a plan.</li></ol>
+<p>(NB: the items on the right still matter — just less than the ones on the left.)</p>
+<p><strong>12 principles — the key ones:</strong> deliver working software frequently (weeks not months); welcome changing requirements; business people and developers work together daily; build projects around motivated individuals; face-to-face conversation is the best communication; working software is the primary measure of progress; sustainable pace; technical excellence and good design; simplicity; self-organising teams; regular reflection and improvement.</p>
+<h3>2. Common Agile practices</h3>
+<ul><li><strong>User stories</strong> ("As a student, I want to search events so that I can find one to attend") with acceptance criteria.</li><li><strong>Product backlog</strong> — ordered list of stories/features.</li><li><strong>Short iterations (sprints)</strong> with a review and retrospective at the end.</li><li><strong>Daily stand-up</strong> — 15 min progress/plan/blockers.</li><li><strong>Continuous integration / automated tests / refactoring</strong> (also XP practices).</li><li><strong>Burn-down chart</strong> / velocity to track progress.</li></ul>
+<h3>3. Agile vs Waterfall — critique</h3>
+<p>Agile fits fast-changing, unclear requirements and available customers. Criticisms: less documentation makes audits/handover harder; scope can creep; progress is harder to measure; needs discipline and customer time. Waterfall fits fixed, regulated scope.</p>
+<h3>4. Exam-style questions &amp; model answers</h3>
+<p><strong>Q: State the four Agile Manifesto values. (4 marks)</strong> A: (1) Individuals and interactions over processes and tools. (2) Working software over comprehensive documentation. (3) Customer collaboration over contract negotiation. (4) Responding to change over following a plan.</p>
+<p><strong>Q: Give two advantages and two disadvantages of Agile. (4 marks)</strong> A: Advantages — frequent working software and early customer feedback; welcomes change and lowers risk. Disadvantages — light documentation can hurt audits/handover; requires constant customer involvement and discipline; scope can creep.</p>
+<h3>5. Self-check</h3>
+<ul><li>Recite the 4 values. ✍</li><li>What is a user story? ✍</li></ul>
+<hr>
+<h2>Week 8 — Scrum</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>describe scrum roles, events and artifacts;</li><li>explain how a sprint runs;</li><li>talk about backlog, estimation, velocity, definition of done.</li></ul>
+<h3>1. What is Scrum?</h3>
+<p>Scrum is a lightweight <strong>Agile framework</strong> for teams working on complex, evolving products. It delivers a usable <strong>Increment</strong> every <strong>Sprint</strong> (a fixed time-box, normally 2–4 weeks).</p>
+<h3>2. Roles</h3>
+<ul><li><strong>Product Owner</strong> — accountable for maximising product value; owns/prioritises the <strong>Product Backlog</strong>; the voice of the customer.</li><li><strong>Scrum Master</strong> — servant leader/coach; removes impediments; ensures Scrum is followed (not the team's manager).</li><li><strong>Developers (Team)</strong> — cross-functional; self-organising; do the work for the sprint.</li></ul>
+<h3>3. Events</h3>
+<ul><li><strong>Sprint</strong> — the fixed-length iteration (e.g. 2 weeks).</li><li><strong>Sprint Planning</strong> — choose what will be built this sprint; produce the Sprint Backlog.</li><li><strong>Daily Scrum (stand-up)</strong> — 15 minutes: what did I do, what will I do, any blockers.</li><li><strong>Sprint Review</strong> — demonstrate the Increment to stakeholders; check the Product Backlog against what was built.</li><li><strong>Sprint Retrospective</strong> — team reflects on process: what went well, what to improve (action items).</li></ul>
+<h3>4. Artifacts</h3>
+<ul><li><strong>Product Backlog</strong> — prioritised list of all desired work (features, fixes, changes).</li><li><strong>Sprint Backlog</strong> — the items selected for the current sprint plus the plan.</li><li><strong>Increment</strong> — the working product at the end of the sprint (must meet the <strong>Definition of Done</strong>).</li></ul>
+<h3>5. Estimation and tracking</h3>
+<ul><li><strong>User stories</strong> written in the format "As a …, I want … so that …".</li><li><strong>Story points</strong> (relative size) estimated by the team with planning poker.</li><li><strong>Velocity</strong> = amount of work completed per sprint (used for forecasting).</li><li><strong>Burndown chart</strong> = remaining work vs time.</li></ul>
+<h3>6. Worked example — one sprint</h3>
+<p>Sprint goal: "Students can browse and filter events." During planning, the team pulls F1 "list events" and F2 "filter by date" from the Product Backlog; daily stand-ups; at Sprint Review they demo filtering to the stakeholders; in Retrospective they note "demo environment was slow — provision it the day before".</p>
+<h3>7. Exam-style questions &amp; model answers</h3>
+<p><strong>Q: Name the three Scrum roles and the three artifacts. (5 marks)</strong> A: Roles: Product Owner, Scrum Master, Developers (team). Artifacts: Product Backlog, Sprint Backlog, Increment. Plus Definition of Done.</p>
+<p><strong>Q: Explain the four Scrum events (planning, daily, review, retrospective). (4 marks)</strong> A: Sprint Planning — the team selects backlog items and plans the sprint. Daily Scrum — 15-minute stand-up on progress and blockers. Sprint Review — demo the increment to stakeholders and collect feedback. Sprint Retrospective — the team reflects on how it worked together and picks improvements.</p>
+<h3>8. Self-check</h3>
+<ul><li>Who owns the Product Backlog? ✍</li><li>What is the time-box for a daily scrum? ✍</li></ul>
+<hr>
+<h2>Week 9 — Extreme Programming (XP) and other methods</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>list the core practices of XP and the problem each solves;</li><li>explain Kanban and Lean briefly;</li><li>say when each method suits.</li></ul>
+<h3>1. XP (Extreme Programming)</h3>
+<p>XP is an Agile method that adds strong <strong>engineering practices</strong> to Agile values:</p>
+<ul><li><strong>Test-driven development (TDD)</strong> — write the test first, then code until it passes; gives a safety net for change.</li><li><strong>Pair programming</strong> — two developers at one workstation: one codes, the other reviews; improves quality and knowledge sharing.</li><li><strong>Refactoring</strong> — continuously improve code structure without changing behaviour.</li><li><strong>Continuous integration</strong> — merge and test frequently to catch conflicts early.</li><li><strong>Small releases</strong> — deliver frequently.</li><li><strong>Collective code ownership</strong> — anyone can change any code.</li><li><strong>On-site customer</strong> — customer available to answer questions daily.</li><li><strong>Sustainable pace</strong> — no overtime culture (40-hour week).</li></ul>
+<p><em>When:</em> teams need quality by discipline, tight coupling, able to pair; <em>Watch:</em> overkill for solo projects, needs team buy-in.</p>
+<h3>2. Kanban</h3>
+<p>A visual, <strong>pull-based</strong> method: work items are cards on a board (To do → Doing → Done); <strong>WIP (work-in-progress) limits</strong> cap how much is in each column; the team pulls the next item when capacity allows. Focus: flow, cycle time, reducing bottlenecks. Good for maintenance/support work.</p>
+<h3>3. Lean</h3>
+<p>Originated in manufacturing (Toyota): <strong>eliminate waste</strong>, deliver value, optimize the whole flow, continuous improvement (Kaizen). Lean software focuses on value stream, small batches, and removing non-value activities.</p>
+<h3>4. Other agile methods (brief)</h3>
+<ul><li><strong>Crystal</strong> — family of methods scaled by team size; emphasizes communication and people.</li><li><strong>DSDM</strong> — time-boxed delivery with fixed cost/time, requirements by MoSCoW.</li><li><strong>SAFe / LeSS</strong> — scaling Agile to large organisations (optional mention).</li></ul>
+<h3>5. Exam-style questions &amp; model answers</h3>
+<p><strong>Q: What is test-driven development (TDD) and how does it help? (3 marks)</strong> A: TDD is the practice of writing an automated test before writing the code. The developer writes code until the test passes, then refactors. It gives a fast regression safety net, drives design (testable code), and ensures every requirement has a test. XP practice.</p>
+<p><strong>Q: Compare Scrum and Kanban in one sentence each. (2 marks)</strong> A: Scrum is a time-boxed framework with sprints, defined roles and ceremonies; Kanban is a flow-based visual method with continuous delivery and WIP limits, without fixed sprints.</p>
+<h3>6. Self-check</h3>
+<ul><li>Name 3 XP practices. ✍</li><li>What are WIP limits for? ✍</li></ul>
+<hr>
+<h2>Week 10 — Design and testing</h2>
+<p><strong>By the end of this week you can:</strong></p>
+<ul><li>describe the design levels: architectural, detailed, UI, data;</li><li>explain cohesion and coupling;</li><li>name testing levels and types;</li><li>describe UAT and the test plan.</li></ul>
+<h3>1. From requirements to design</h3>
+<p>Design specifies <em>how</em> the system will satisfy the requirements:</p>
+<ul><li><strong>Architectural design</strong> — overall structure: layers (UI / business logic / data), components and their interactions (e.g. MVC: model–view–controller).</li><li><strong>Detailed design</strong> — each module/class: data, algorithms, interfaces, pseudocode.</li><li><strong>Database/Data design</strong> — schemas, tables, relationships (ERD → relational tables).</li><li><strong>User-interface design</strong> — screens, navigation, layout, accessibility.</li></ul>
+<p>Design principles: <strong>cohesion</strong> (one module does one well-defined job — high cohesion is good), <strong>coupling</strong> (how much modules depend on each other — low coupling is good), modularity, abstraction, encapsulation, maintainability.</p>
+<h3>2. Testing levels</h3>
+<ol><li><strong>Unit testing</strong> — smallest units (functions/classes), usually by developers; often automated.</li><li><strong>Integration testing</strong> — modules combined work together (interfaces).</li><li><strong>System testing</strong> — the whole system against functional + non-functional requirements.</li><li><strong>Acceptance testing (UAT)</strong> — the customer checks it meets their needs before go-live.</li></ol>
+<h3>3. Testing types</h3>
+<ul><li><strong>Functional / black-box</strong> — test behaviour without seeing internals (inputs → expected outputs).</li><li><strong>Structural / white-box</strong> — test the internals/paths (coverage).</li><li><strong>Regression</strong> — re-run tests after change to ensure nothing broke.</li><li><strong>Performance/load, usability, security, compatibility</strong> — non-functional checks.</li><li><strong>Alpha</strong> testing is at the developer's site; <strong>beta</strong> with real users in their environment.</li></ul>
+<h3>4. Test plan and test cases</h3>
+<p>A <strong>test plan</strong> states scope, approach, resources, schedule, entry/exit criteria and what will be tested. A <strong>test case</strong> has: ID, description, preconditions, steps/input, expected result, actual result, pass/fail. Example: TC-01 "Search returns events for a date" — precondition events exist — input 2026-12-25 — expected list of that day's events.</p>
+<p>TDD: write the test first → code → refactor. Automated regression test suites protect against later breakage.</p>
+<h3>5. Verification vs Validation (again)</h3>
+<ul><li><strong>Verification</strong> — "are we building the product right?" (reviews, inspections, static checks).</li><li><strong>Validation</strong> — "are we building the right product?" (testing against user needs, UAT).</li></ul>
+<h3>6. Worked example — events board test cases</h3>
+<ul><li>TC-01: browse events without login → shows public events (functional, system test).</li><li>TC-02: filter by today → only today's events (functional).</li><li>TC-03: page load &lt; 2 s → performance test.</li><li>TC-04: normal student cannot open admin approve page → security test.</li><li>TC-05: UAT — organiser submits event, admin approves, student sees it (end-to-end).</li></ul>
+<h3>7. Exam-style questions &amp; model answers</h3>
+<p><strong>Q: Name and briefly explain the four levels of testing. (4 marks)</strong> A: Unit testing — individual units/functions tested in isolation. Integration testing — modules tested together and interfaces checked. System testing — full system tested against all requirements (functional and non-functional). Acceptance testing — user/customer verifies it meets their needs before acceptance/deployment (UAT).</p>
+<p><strong>Q: What is the difference between cohesion and coupling and what is desirable? (3 marks)</strong> A: Cohesion is how strongly the responsibilities inside one module belong together (high/strong cohesion is desirable); coupling is how much one module depends on another (low/weak coupling is desirable). High cohesion + low coupling gives maintainable, testable, reusable design.</p>
+<p><strong>Q: What is UAT and who performs it? (2 marks)</strong> A: User Acceptance Testing — the customer/end users test the system in a realistic setting against their requirements to decide whether to accept the product; performed by the user/client (often with the analyst).</p>
+<h3>8. Self-check</h3>
+<ul><li>Name 4 testing levels. ✍</li><li>What makes a good test case? ✍</li><li>High _____ and low _____ is the design goal. ✍</li></ul>
+<hr>
+<h2>Final revision map — how to study SAD</h2>
+<ol><li><strong>Week 1–3</strong> are about <em>finding and writing down requirements</em> (analysis).  </li><li><strong>Week 4–9</strong> are the <em>process models</em> (Waterfall → Iterative → Spiral, then Agile → Scrum → XP/Kanban).  </li><li><strong>Week 10</strong> is <em>design and testing</em> (how → check).  </li><li>For the exam: each model = definition + phases + strengths + weaknesses + when to use + one example. Each artifact (use case, DFD, ERD) = symbols + levels + one drawn example. Each requirement topic = definition + example + how to validate.  </li><li>Practise the 5 classic exam questions at the top of the course page; write answers in full sentences, with a sentence of "why" for every decision.</li></ol>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

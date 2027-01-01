@@ -42,6 +42,84 @@
 <ul><li>Looping on the <em>trace</em>? Draw the array as a row of 5 boxes, fill in values as you go. Don't do it in your head.</li><li>Looping on <em>asymptotic</em>? Write "dominant term = …" then write O, Ω, Θ separately.</li><li>Looping on <em>empty-list edge</em>? The universal answer: "if <code>len(a) == 0</code>, the loop body never runs and we fall through to the <code>return -1</code>." That one sentence handles 80% of Q16-style bugs.</li></ul>
 <h2>Video Start</h2>
 <p><strong>freeCodeCamp "Data Structures and Algorithms Full Course"</strong> — start at the Stacks/Queues chapter (11 h total, pick the 30 min you need). <strong>Abdul Bari "Binary Search" (8 min)</strong> — watch it once before D13. It's the single cleanest binary-search video on YouTube.</p>
-<p><strong>That's the course. 16 questions. 5 containers. 4 operations. Say it out loud now.</strong></p><div class="card"><a class="btn" href="qa.html">❓ DSA Q&A (16 questions)</a> <a class="btn alt" href="key.html">📝 Full answer key</a></div>
+<p><strong>That's the course. 16 questions. 5 containers. 4 operations. Say it out loud now.</strong></p>
+<hr>
+<p>&lt;!-- WEEK-BY-WEEK LECTURE NOTES APPENDED --&gt;</p>
+<h1>CICS 214 — Algorithms &amp; Data Structures: Week-by-Week Lecture Notes</h1>
+<p><em>How to use: read → cover the page and explain aloud → answer the exam questions on paper → check. Each week ≈ 25–40 minutes. Code is Python, zero-based indexing.</em></p>
+<hr>
+<h2>Week 1 — Algorithms and the idea of cost</h2>
+<p><strong>You can:</strong> define an algorithm; explain why we analyse time; describe O, Ω, Θ.</p>
+<p>An <strong>algorithm</strong> is a finite, unambiguous sequence of steps that turns an input into an output. Two algorithms can solve the same problem but cost different amounts. We measure cost by counting <strong>primitive operations</strong> (comparisons, assignments, array accesses) as a function of input size n, not in seconds (hardware varies).</p>
+<p><strong>Asymptotic notation</strong> compares growth rates:</p>
+<ul><li><strong>O(g)</strong> — upper bound: f grows no faster than g. "At most."</li><li><strong>Ω(g)</strong> — lower bound: f grows at least as fast as g. "At least."</li><li><strong>Θ(g)</strong> — tight bound: both O and Ω. "Exactly this order."</li></ul>
+<p>Rules: drop constants, keep the dominant term: 6n² + 4n + 9 → Θ(n²).</p>
+<p><strong>Example:</strong> for loops that count <code>count += 1</code> from i=1..n-1 inner range(i): 1+2+…+(n−1) = n(n−1)/2 = Θ(n²).</p>
+<p><strong>Exam Q:</strong> T(n)=6n²+4n+9. State the tight bound and assess O(n), O(n²), Ω(n). <strong>A:</strong> Θ(n²) — dominant term 6n². O(n) false (n² beats n); O(n²) true; Ω(n) true (it grows at least as fast as n).</p>
+<p><strong>Self-check:</strong> 3n³+n is O(?) Ω(?) Θ(?).  ✍</p>
+<hr>
+<h2>Week 2 — Fixed arrays and insertion</h2>
+<p><strong>You can:</strong> trace insertion sort; explain shifting; state best/worst bounds.</p>
+<p>A <strong>fixed array</strong> holds capacity slots. Logically occupied slots are 0..size−1. <strong>Insert value at index i:</strong> make room by shifting elements <strong>from the right (back) to the left</strong> one slot, then write value at i. Shifting from the front would overwrite data. Cost: O(n) shifts. <strong>Insertion sort:</strong> for i = 1..n−1: key = a[i]; j=i−1; while j≥0 and a[j]&gt;key: a[j+1]=a[j]; j--; a[j+1]=key.</p>
+<ul><li>Pass 1 on [8,3,6,2]: key=3, 8&gt;3 → shift → [3,8,6,2] (1 shift).</li><li>Pass 2: key=6, 8&gt;6 → shift, 3&lt;6 stop → [3,6,8,2] (1 shift).</li><li>Total shifts first two passes = 2; key on pass 2 = 6.</li></ul>
+<p><strong>Complexity:</strong> best case (already sorted) one failed comparison per pass → Θ(n). Worst case (reverse sorted) Θ(n²). The claim "Θ(1)" is wrong because the outer loop runs n−1 times.</p>
+<p><strong>Exam Q:</strong> Why must stack[top]=value follow top+=1? <strong>A:</strong> top is the index of the last occupied slot; the next free slot is top+1, so increment first then write there; writing before would overwrite the current top item (or index −1).</p>
+<p><strong>Self-check:</strong> trace insertion sort on [5,2,9,1] after 2 passes. ✍</p>
+<hr>
+<h2>Week 3 — Dynamic arrays and amortised analysis</h2>
+<p><strong>You can:</strong> explain doubling, copying and why append is amortised O(1).</p>
+<p>A <strong>dynamic array</strong> has size (used) and capacity (allocated). Append with spare slot: write one cell → Θ(1). When size == capacity: allocate new array with <strong>doubled</strong> capacity, copy all n old items, insert new item, free old array → Θ(n) for that append. <strong>Amortised:</strong> total copying over n appends is 1+2+4+…&lt;2n = O(n); divided by n appends → O(1) amortised average. A single resize is still Θ(n).</p>
+<p><strong>Example:</strong> size 4, capacity 4, append 78 → new size 5, capacity 8.</p>
+<p><strong>Exam Q:</strong> Why is this particular append Θ(n) while an append with a spare slot is Θ(1)? <strong>A:</strong> it must allocate/copy all existing elements — work grows with n. Spare slot only writes one cell.</p>
+<p><strong>Self-check:</strong> capacity sequence after 20 appends starting from capacity 1 doubling: 1,2,4,8,16,32. ✍</p>
+<hr>
+<h2>Week 4 — Sorting algorithms compared</h2>
+<p><strong>You can:</strong> trace/compare bubble, selection, insertion, merge sort.</p>
+<table><tr><th>Sort</th><th>Best</th><th>Worst</th><th>In-place</th><th>Stable</th><th>Idea</th></tr>
+<tr><td>Bubble</td><td>Θ(n) (early-exit)</td><td>Θ(n²)</td><td>yes</td><td>yes</td><td>swap adjacent out-of-order pairs</td></tr>
+<tr><td>Selection</td><td>Θ(n²)</td><td>Θ(n²)</td><td>yes</td><td>no</td><td>find min of unsorted part, swap to front</td></tr>
+<tr><td>Insertion</td><td>Θ(n)</td><td>Θ(n²)</td><td>yes</td><td>yes</td><td>insert key into sorted prefix by shifting</td></tr>
+<tr><td>Merge</td><td>Θ(n log n)</td><td>Θ(n log n)</td><td>no (O(n) space)</td><td>yes</td><td>divide, sort halves, merge</td></tr>
+</table>
+<p>Bubble pass on [5,1,4,2]: swaps 5-1 →[1,5,4,2]; 5-4→[1,4,5,2]; 5-2→[1,4,2,5]. Largest bubbles to the end. Selection on [64,25,12,22,11]: min 11 at index 4 → swap with index 0 → [11,25,12,22,64]. Merge sort recurrence T(n)=2T(n/2)+O(n) → O(n log n).</p>
+<p><strong>Exam Q:</strong> Compare insertion sort on sorted vs reverse-sorted input. <strong>A:</strong> sorted → Θ(n) (no shifts, one comparison per pass); reverse → Θ(n²) (each key shifts all the way).</p>
+<hr>
+<h2>Week 5 — Linked lists</h2>
+<p><strong>You can:</strong> build Node lists; insert/delete safely; state costs.</p>
+<p>A <strong>node</strong> has <code>data</code> and <code>next</code> (None = end). A <strong>head</strong> refers to the first node. Traversal: cur = head; while cur: use cur.data; cur=cur.next → O(n). **Insert after <code>current</code>:**</p>
+<pre><code>new_node.next = current.next   # 1) save old successor
+current.next = new_node        # 2) link current to new node</code></pre>
+<p>Order matters! The wrong order <code>current.next=new_node; new_node.next=current.next</code> makes new_node.next point to itself, and the old successor is lost (unreachable / leaked). Insert at head: new.next = head; head = new → O(1). Insert at end without tail pointer: O(n). Delete after current: current.next = current.next.next → O(1) (garbage-collected).</p>
+<p><strong>Exam Q:</strong> Why is 64 unreachable after the wrong order? <strong>A:</strong> 85.next was overwritten with 78; line 2 reads the new 85.next (78) so 78.next=78; the only pointer to 64 was lost.</p>
+<hr>
+<h2>Week 6 — Stacks</h2>
+<p><strong>You can:</strong> implement stack with array or linked list; explain LIFO and edge cases.</p>
+<p><strong>Stack</strong> = LIFO: push adds on top, pop removes and returns the most recent item, peek reads it. Array implementation: <code>stack=[None]*capacity</code>, <code>top=-1</code> when empty.</p>
+<pre><code>def push(v):
+    global top
+    if is_full(): print("Stack overflow"); return
+    top += 1
+    stack[top] = v
+def pop():
+    global top
+    if top == -1: ...underflow...
+    v = stack[top]; stack[top] = None; top -= 1; return v</code></pre>
+<p>Linked stack: push at head O(1); pop at head O(1); no size limit (memory limits). <strong>ADT</strong> (abstract data type): defines operations and observable behaviour (LIFO, results, error conditions) but not the representation of <code>top</code> (index vs pointer). Both implementations must agree on results. <strong>Exam Q:</strong> After push(10), push(20): peek()=20; pop()=20, top=10. Empty-stack pop → error/underflow.</p>
+<hr>
+<h2>Week 7 — Queues</h2>
+<p><strong>You can:</strong> implement shifting-array queue and linked queue; explain costs and edge cases.</p>
+<p><strong>Queue</strong> = FIFO: enqueue at rear, dequeue from front. <strong>Shifting array queue:</strong> front stays at index 0; rear is last occupied index; dequeue returns storage[0], shifts all remaining elements one place left, clears the old last slot to None, rear−1. Enqueue writes at rear+1. Trace capacity 5 empty: enq10→[10,N,N,N,N] rear0; enq20→[10,20,N,N,N] rear1; enq30→[10,20,30,N,N] rear2; dequeue→returns 10, shifts 20 and 30 left →[20,30,N,N,N] rear1; enq40→[20,30,40,N,N] rear2. Dequeue cost: up to n−1 shifts → Θ(n) per dequeue; enqueue O(1). <strong>Linked queue:</strong> front and rear node pointers. Enqueue: rear.next=new; rear=new (O(1)). Dequeue: front=front.next (O(1)); if queue becomes empty, <strong>also set rear=None</strong> (otherwise representation invariant breaks: front=None but rear dangling → later enqueue crashes/desync). <strong>Exam Q:</strong> why reset rear when removing the only node? <strong>A:</strong> both pointers must reflect an empty queue; front=front.next→None and rear must become None as well.</p>
+<hr>
+<h2>Week 8 — Circular queue and deque</h2>
+<p><strong>You can:</strong> do wraparound arithmetic; trace deque operations; implement FIFO with deque.</p>
+<p><strong>Circular queue:</strong> array of capacity c with front index, rear index, count. Enqueue: rear=(rear+1)%c; write; count++. Dequeue: value=storage[front]; storage[front]=None; front=(front+1)%c; count--. Empty: count==0. Full: count==c (or (rear+1)%c==front if leaving a gap). <strong>No shifting</strong> — only indices wrap via modulo → O(1) every operation. Trace: cap 5, [None,None,30,40,50], front=2, rear=4, count=3. enq(60): rear=(4+1)%5=0 → storage[0]=60, count=4. dequeue: returns storage[2]=30, storage[2]=None, front=(2+1)%5=3, count=3. Final storage [60,None,None,40,50], front=3, rear=0, count=3, order [40,50,60]. <strong>Deque (double-ended queue):</strong> insert/delete at both ends → O(1) at ends. From [20,30]: insert_front(10)→[10,20,30]; insert_rear(40)→[10,20,30,40]; delete_rear()→40 →[10,20,30]; delete_front()→10 →[20,30]. FIFO queue = insert_rear+delete_front (or insert_front+delete_rear). Same end both sides gives LIFO/stack. <strong>Exam Q:</strong> wraparound calculation <strong>A:</strong> rear=(rear+1) mod capacity=(4+1) mod 5=0.</p>
+<hr>
+<h2>Week 9 — Searching and circular linked lists</h2>
+<p><strong>You can:</strong> write linear/binary search; traverse circular lists safely.</p>
+<p><strong>Linear search:</strong> check each element until match → O(n); works on unsorted data. <strong>Binary search</strong> (sorted array): lo=0; hi=n−1; while lo&lt;=hi: mid=(lo+hi)//2; if a[mid]==target return mid; elif a[mid]&lt;target lo=mid+1; else hi=mid−1; return −1. Each step halves the range → O(log n). Trace [2,5,8,12,16,23,38,56,72,91], target 23: mid=4(16)→lo=5; mid=7(56)→hi=6; mid=5(23) found. <strong>find() bug pattern:</strong> never <code>return -1</code> inside the loop (it would fail on first non-match); return -1 only after loop; the loop body must run 0 times for an empty list → returns −1. <strong>Circular singly linked list:</strong> last.next = head. A <code>while current is not None</code> loop never ends because no node is None. Traverse with identity: cur=head; loop: print(cur.data); cur=cur.next; if cur is head: break (guard empty head first). <strong>Exam Q:</strong> Why does None-stopping traversal fail? <strong>A:</strong> no node has next=None (last links to head) → infinite loop.</p>
+<hr>
+<h2>Week 10 — Exam technique and mixed revision</h2>
+<ul><li>Draw small tables for traces (5 boxes for an array; front/rear/count for queues).</li><li>For complexity: write the dominant term and why; compare growth.</li><li>For code: always handle the empty/full edge case.</li><li>For conceptual questions: state the contract/invariant, then the counterexample.</li><li>Practise the real CICS 214 midsem questions Q1–Q16 (see the answer key) and the 95-question quiz bank in the app.</li></ul>
+<p><strong>Self-check:</strong> Can you state the tight bound for each: linear search, binary search, insertion sort (best/worst), shifting dequeue, circular queue enqueue, dynamic append (amortised)? ✍</p><div class="card"><a class="btn" href="qa.html">❓ DSA Q&A (16 questions)</a> <a class="btn alt" href="key.html">📝 Full answer key</a></div>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

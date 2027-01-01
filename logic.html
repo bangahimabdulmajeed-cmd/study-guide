@@ -29,5 +29,72 @@
 <h2>Video Start</h2>
 <p><strong>Khan Academy "Propositional Logic"</strong> — the gate this whole course opens. Open the "Truth tables" video first (8 min). <strong>Neso Academy "Digital Logic"</strong> — for the tautology + De Morgan bits, which are the same symbols as in a CPU ALU.</p>
 <p><strong>Say the 5 connectives and their truth conditions out loud now. That's your Logic in 5 breaths.</strong></p>
+<hr>
+<p>&lt;!-- WEEK-BY-WEEK LECTURE NOTES APPENDED --&gt;</p>
+<h1>CSSD 205 — Logic in Computers: Week-by-Week Lecture Notes</h1>
+<p><em>Read → say it out loud → build truth tables on paper → check. Each week ≈ 25–30 minutes. Remember: logic is the maths behind if-statements and digital circuits.</em></p>
+<hr>
+<h2>Week 1 — Foundations of formal logic</h2>
+<p><strong>You can:</strong> say what a proposition is; recognise arguments; define validity.</p>
+<ul><li><strong>Logic:</strong> the study of valid reasoning. <strong>Proposition / statement:</strong> a declarative sentence that is either true or false (not both). "Ghana is in West Africa" → proposition. "Close the door!" / "Are you okay?" → not propositions.</li><li><strong>Propositional variables:</strong> p, q, r stand for propositions.</li><li><strong>Premises</strong> are given statements; the <strong>conclusion</strong> is what we claim follows. An <strong>argument</strong> is premises ⇒ conclusion.</li><li><strong>Validity:</strong> an argument is valid if, whenever the premises are true, the conclusion must be true. <strong>Soundness:</strong> valid + premises actually true.</li><li><strong>Truth value:</strong> T or F. Formal logic uses symbols so reasoning is unambiguous and checkable.</li></ul>
+<p><strong>Example:</strong> p = "It rains", q = "The ground is wet". Argument: If p then q; p; therefore q — valid (modus ponens). <strong>Self-check:</strong> Which are propositions: "2+2=4", "x&gt;5", "Hello"? ✍ (2+2=4 is; x&gt;5 is a predicate not a proposition; Hello isn't.)</p>
+<hr>
+<h2>Week 2 — Connectives and truth tables</h2>
+<p><strong>You can:</strong> build truth tables for any formula with 1–2 (or 3) variables.</p>
+<table><tr><th>Connective</th><th>Symbol</th><th>True when…</th></tr>
+<tr><td>NOT</td><td>¬p</td><td>p is false</td></tr>
+<tr><td>AND</td><td>p ∧ q</td><td>both true</td></tr>
+<tr><td>OR</td><td>p ∨ q</td><td>at least one true</td></tr>
+<tr><td>IMPLIES</td><td>p → q</td><td>false only when p true and q false</td></tr>
+<tr><td>IFF</td><td>p ↔ q</td><td>both have same truth value</td></tr>
+</table>
+<p><strong>Truth table for p→q:</strong> (T,T)→T; (T,F)→F; (F,T)→T; (F,F)→T. Key fact: <strong>p→q ≡ ¬p ∨ q</strong>. <strong>p↔q:</strong> true on (T,T) and (F,F). <strong>Steps to build a table:</strong> list 2ⁿ rows for n variables (T/F combinations, e.g. FF, FT, TF, TT); add a column for each sub-formula; evaluate innermost first. <strong>Example:</strong> (p→q) ∨ (p ∧ ¬q): rows TT: T∨F=T; TF: F∨T=T; FT: T∨F=T; FF: T∨F=T → tautology.</p>
+<p><strong>Exam Q:</strong> Build the truth table for p → q. <strong>A:</strong> T,T→T; T,F→F; F,T→T; F,F→T.</p>
+<hr>
+<h2>Week 3 — Logical equivalences</h2>
+<p><strong>You can:</strong> use and prove the laws of logic.</p>
+<p>Two formulas are <strong>logically equivalent</strong> (≡) if they have the same truth value on every row (same truth table). Laws:</p>
+<ul><li><strong>Identity:</strong> p∧T ≡ p; p∨F ≡ p.</li><li><strong>Domination:</strong> p∨T ≡ T; p∧F ≡ F.</li><li><strong>Idempotent:</strong> p∧p ≡ p; p∨p ≡ p.</li><li><strong>Double negation:</strong> ¬¬p ≡ p.</li><li><strong>Commutative:</strong> p∧q ≡ q∧p; p∨q ≡ q∨p.</li><li><strong>Associative:</strong> (p∧q)∧r ≡ p∧(q∧r).</li><li><strong>Distributive:</strong> p∧(q∨r) ≡ (p∧q)∨(p∧r); p∨(q∧r) ≡ (p∨q)∧(p∨r).</li><li><strong>De Morgan:</strong> ¬(p∧q) ≡ ¬p∨¬q; ¬(p∨q) ≡ ¬p∧¬q.</li><li><strong>Absorption:</strong> p∨(p∧q) ≡ p; p∧(p∨q) ≡ p.</li><li><strong>Implication:</strong> p→q ≡ ¬p∨q; contrapositive p→q ≡ ¬q→¬p.</li></ul>
+<p><strong>How to prove an equivalence:</strong> show both sides have the same truth table, or transform one side using the laws step by step. <strong>Example:</strong> ¬(p→q) ≡ p∧¬q (prove by table or: ¬(¬p∨q) ≡ p∧¬q by De Morgan).</p>
+<hr>
+<h2>Week 4 — Normal forms: DNF and CNF</h2>
+<p><strong>You can:</strong> convert a formula to DNF and CNF.</p>
+<ul><li><strong>Literal:</strong> a variable or its negation (p, ¬p).</li><li><strong>DNF (Disjunctive Normal Form):</strong> an OR of ANDs of literals, e.g. (p∧¬q) ∨ (¬p∧q).</li><li><strong>CNF (Conjunctive Normal Form):</strong> an AND of ORs (clauses), e.g. (p∨q) ∧ (p∨¬q).</li></ul>
+<p><strong>From a truth table:</strong></p>
+<ul><li><strong>DNF:</strong> take each row where the formula is <strong>true</strong> (or 0, depending on convention; here true), write a conjunction of literals (T→p, F→¬p), OR them together.</li><li><strong>CNF:</strong> take each row where the formula is <strong>false</strong>, write a disjunction of negated literals, AND them.</li></ul>
+<p><strong>Example:</strong> p→q is false only at (p=T,q=F) → CNF clause (¬p∨q) → CNF = (¬p∨q) — one clause. <strong>Conversion by laws:</strong> e.g. (p∧q)∨r → (p∨r)∧(q∨r) (distributive).</p>
+<p><strong>Exam Q:</strong> Convert (p∧q)∨r to CNF. <strong>A:</strong> (p∨r)∧(q∨r).</p>
+<hr>
+<h2>Week 5 — Tautology, contradiction, satisfiability</h2>
+<p><strong>You can:</strong> test formulas by truth table and classify them.</p>
+<ul><li><strong>Tautology</strong> — true on every row (e.g. p∨¬p, p→p).</li><li><strong>Contradiction</strong> — false on every row (e.g. p∧¬p).</li><li><strong>Contingency</strong> — sometimes true, sometimes false.</li><li><strong>Satisfiable</strong> — true on at least one row. (Negation of a tautology is unsatisfiable.)</li></ul>
+<p><strong>Method:</strong> build the truth table (or use algebra); if the final column is all T → tautology; all F → contradiction; mixed → satisfiable/contingency. <strong>Why it matters:</strong> tautologies are "always valid" facts; checking validity of an argument = checking that (premises → conclusion) is a tautology.</p>
+<hr>
+<h2>Week 6 — Rules of inference (natural deduction)</h2>
+<p><strong>You can:</strong> apply the inference rules in a proof.</p>
+<ol><li><strong>Modus Ponens (MP):</strong> p, p→q ⟹ q.</li><li><strong>Modus Tollens (MT):</strong> p→q, ¬q ⟹ ¬p.</li><li><strong>Hypothetical Syllogism (HS):</strong> p→q, q→r ⟹ p→r.</li><li><strong>Disjunctive Syllogism (DS):</strong> p∨q, ¬p ⟹ q.</li><li><strong>Simplification:</strong> p∧q ⟹ p.</li><li><strong>Conjunction:</strong> p, q ⟹ p∧q.</li><li><strong>Addition:</strong> p ⟹ p∨q.</li><li><strong>Resolution:</strong> p∨q, ¬p∨r ⟹ q∨r.</li></ol>
+<p><strong>Proof layout:</strong> list premises with line numbers; on each line write the rule and the lines it uses. <strong>Example:</strong> prove r from p→q, q→r, p.</p>
+<ol><li>p→q (premise) 2. q→r (premise) 3. p (premise) 4. q (1,3 MP) 5. r (2,4 MP).</li></ol>
+<p><strong>Exam Q:</strong> From p→q and p, infer q — name the rule. <strong>A:</strong> Modus Ponens.</p>
+<hr>
+<h2>Week 7 — Proof techniques</h2>
+<p><strong>You can:</strong> do direct proofs, contrapositive and contradiction.</p>
+<ul><li><strong>Direct proof:</strong> assume the premises, apply rules, reach the conclusion.</li><li><strong>Proof by contrapositive:</strong> to prove p→q, prove ¬q→¬p (logically equivalent).</li><li><strong>Proof by contradiction:</strong> to prove P, assume ¬P, derive a contradiction (e.g. false or Q∧¬Q); then P must be true.</li><li><strong>Proof by truth table:</strong> exhaustive (fine for propositional).</li></ul>
+<p><strong>Example (contradiction):</strong> prove p→q from ¬q∨p? Direct: ¬q∨p ≡ p∨¬q ≡ ¬p→¬q... use implication equivalence. <strong>Worked:</strong> prove ¬q from p→q and ¬p? (not valid!) — careful: from p→q and ¬p you cannot infer ¬q; that's the fallacy of denying the antecedent. Valid: from p→q and ¬q infer ¬p (MT). <strong>Exam Q:</strong> Prove p∨¬p (excluded middle). <strong>A:</strong> it is a tautology by truth table (T∨F=T, F∨T=T) — or a Fitch-style proof by contradiction.</p>
+<hr>
+<h2>Week 8 — Predicate logic and quantifiers</h2>
+<p><strong>You can:</strong> write statements with ∀ and ∃; negate quantified statements.</p>
+<ul><li><strong>Predicate:</strong> a statement with variables, e.g. P(x): "x is even". It becomes a proposition when x is given a value.</li><li><strong>Domain (universe):</strong> the set of values x may take (e.g. ℕ, students).</li><li><strong>Universal quantifier ∀:</strong> "for all" — ∀x P(x) is true iff P(x) holds for every x in the domain.</li><li><strong>Existential quantifier ∃:</strong> "there exists at least one" — ∃x P(x) true iff some x makes P(x) true.</li><li><strong>Negation rules:</strong> ¬∀x P(x) ≡ ∃x ¬P(x); ¬∃x P(x) ≡ ∀x ¬P(x).</li><li><strong>Multiple quantifiers:</strong> order matters: ∀x∃y Loves(x,y) ≠ ∃y∀x Loves(x,y).</li><li><strong>Translation examples:</strong></li><li>"All humans are mortal" → ∀x (Human(x) → Mortal(x)).</li><li>"Some primes are odd" → ∃x (Prime(x) ∧ Odd(x)).</li><li>"No student is late" → ∀x (Student(x) → ¬Late(x)) = ¬∃x (Student(x) ∧ Late(x)).</li></ul>
+<p><strong>Exam Q:</strong> Negate ∀x (Student(x) → Pass(x)). <strong>A:</strong> ∃x (Student(x) ∧ ¬Pass(x)).</p>
+<hr>
+<h2>Week 9 — Formal specification with predicates</h2>
+<p><strong>You can:</strong> turn a system rule into a logical formula.</p>
+<p><strong>Formal specification</strong> expresses requirements precisely in logic so they can be checked. <strong>Example (library):</strong> "A book may be borrowed only if it is not already on loan and the member has no unpaid fine."</p>
+<ul><li>Borrowed(b,m) → ¬OnLoan(b) ∧ ¬HasFine(m).</li><li>"Every book that is borrowed is returned eventually" → ∀b (Borrowed(b) → ◇Returned(b)) — temporal logic, mentioned in advanced work.</li></ul>
+<p><strong>Why:</strong> ambiguity in English → bugs; formal notation is unambiguous and can be verified by tools/truth tables/checks. <strong>Worked example (login):</strong> Access(u) → Valid(u) ∧ Role(u) ∈ {admin, student}. <strong>Self-check:</strong> Write "every order must have at least one item" in predicate logic. ✍</p>
+<hr>
+<h2>Week 10 — Revision and mixed problems</h2>
+<ul><li><strong>Truth tables:</strong> 2ⁿ rows; check final column for tautology/contradiction.</li><li><strong>Equivalences:</strong> De Morgan, implication, contrapositive, distributive, double negation.</li><li><strong>DNF/CNF:</strong> from true rows (DNF) / false rows (CNF).</li><li><strong>Proofs:</strong> list steps and cite rules (MP, MT, HS, DS, Simp, Conj, Add).</li><li><strong>Quantifiers:</strong> ∀/∃ translations and negation swaps.</li></ul>
+<p><strong>Practice:</strong> the app's Logic quiz bank (112 questions) + the 24 written Q&amp;A; redo any wrong ones until correct. <strong>Exam tip:</strong> always show your working; for equivalence prove by table; for deduction name the rule; for formalisation define your predicates first.</p>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

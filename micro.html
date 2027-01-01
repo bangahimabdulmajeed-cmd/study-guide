@@ -56,5 +56,76 @@ call function</code></pre>
 <h2>Video Start</h2>
 <p><strong>Neso Academy "Microprocessors" (8085 + ARM intro)</strong> — 8-min "CPU architecture" video. <strong>freeCodeCamp "ARM Assembly Basics" (12 min)</strong> — the cleanest ARM intro on YouTube.</p>
 <p><strong>Say the 12 rows out loud now. That's your Micro in 12 breaths.</strong></p>
+<hr>
+<p>&lt;!-- WEEK-BY-WEEK LECTURE NOTES APPENDED --&gt;</p>
+<h1>CSSD 203 — Microprocessors &amp; Microcontrollers: Week-by-Week Lecture Notes</h1>
+<p><em>Read → say it out loud → trace a tiny example by hand → check. Each week ≈ 25–30 minutes.</em></p>
+<hr>
+<h2>Week 1 — Introduction: the CPU, buses and memory</h2>
+<p><strong>You can:</strong> describe the basic computer organisation; name the buses; explain fetch–decode–execute.</p>
+<ul><li><strong>Microprocessor</strong> = the CPU on a chip (needs external RAM, ROM, I/O). <strong>Microcontroller</strong> = CPU + memory + I/O peripherals on one chip (e.g. 8051, ARM Cortex-M).</li><li><strong>Von Neumann architecture:</strong> one memory holds both instructions and data, connected to the CPU by three buses:</li><li><strong>Address bus</strong> — carries the address (unidirectional).</li><li><strong>Data bus</strong> — carries data/instruction words (bidirectional).</li><li><strong>Control bus</strong> — read (RD), write (WR), clock, interrupt lines.</li><li><strong>Fetch–decode–execute</strong> cycle: put PC on address bus → read instruction → decode opcode → execute → PC = next.</li><li><strong>Registers</strong> are fast storage inside the CPU; the <strong>PC</strong> holds the next instruction address; the <strong>flags</strong> record ALU results (Zero, Carry, Negative, Overflow).</li><li><strong>Clock</strong> synchronises everything. <strong>ALU</strong> does arithmetic/logic.</li></ul>
+<p><strong>Exam Q:</strong> Name the three buses and give the role of each. <strong>A:</strong> address (carries address, unidirectional), data (carries data/instruction, bidirectional), control (read/write/clock signals).</p>
+<hr>
+<h2>Week 2 — Number systems and data representation</h2>
+<p><strong>You can:</strong> convert binary/hex/decimal; explain two's complement and flags.</p>
+<ul><li><strong>Binary</strong> base 2, <strong>hex</strong> base 16 (4 bits per digit: 0–9, A–F), <strong>decimal</strong>.</li><li>Convert: binary→hex group bits in fours; hex→binary expand each digit; decimal ↔ binary by powers of 2 (or division by 2 remainder).</li><li><strong>Unsigned 8-bit:</strong> 0..255. <strong>Two's complement signed:</strong> positive 0..127, negative by inverting bits and adding 1; e.g. −1 = FF, −128 = 80. Range −128..127 for 8 bits.</li><li><strong>Overflow/Carry flags</strong> after arithmetic: Carry set when unsigned result exceeds bits; Overflow for signed.</li><li><strong>Character codes:</strong> ASCII (e.g. 'A'=65=0x41, '0'=48); BCD; Little-endian stores the least-significant byte first.</li></ul>
+<p><strong>Example:</strong> 0x1A = 0001 1010 = 16+8+2 = 26. <strong>Exam Q:</strong> Represent −5 in 8-bit two's complement. <strong>A:</strong> +5 = 0000 0101; invert = 1111 1010; add 1 = 1111 1011 (0xFB).</p>
+<hr>
+<h2>Week 3 — 8085 architecture</h2>
+<p><strong>You can:</strong> describe the 8085 programmer's model, pins and instruction cycle.</p>
+<ul><li><strong>8-bit data bus, 16-bit address bus → 64 KB memory space</strong> (0000–FFFF).</li><li><strong>Registers:</strong> A (accumulator, 8-bit), B, C, D, E, H, L (8-bit general, can pair as BC, DE, HL); <strong>PC</strong> (16-bit next address), <strong>SP</strong> (16-bit stack pointer); flag register (S, Z, AC, P, CY).</li><li><strong>Multiplexed AD0–AD7</strong> address/data lines (low address byte shares with data); <strong>ALE</strong> latches the address.</li><li><strong>Control signals:</strong> RD (read), WR (write), ALE, IO/M, S0/S1 (status), CLK, RESET, READY, INTR/INTA.</li><li><strong>Instruction cycle:</strong> fetch (opcode) → decode → execute; machine cycles: opcode fetch (4 T states), memory read (3), memory write (3), I/O read/write (3).</li><li><strong>Instruction set:</strong> data transfer (MOV, MVI, LDA, STA), arithmetic (ADD, SUB, INR, DCR), logical (ANA, ORA, XRA), branch (JMP, JZ, JNZ, CALL, RET), stack (PUSH, POP).</li></ul>
+<p><strong>Example:</strong> MVI A, 05H (load A with 5); INR A → A=6; MOV B, A → B=6. <strong>Exam Q:</strong> How much memory can the 8085 address? <strong>A:</strong> 2^16 = 64 KB (addresses 0000H–FFFFH).</p>
+<hr>
+<h2>Week 4 — ARM architecture and registers</h2>
+<p><strong>You can:</strong> describe ARM registers, load-store model, and common instructions.</p>
+<ul><li>ARM is <strong>RISC</strong>: fixed 32-bit instructions, load/store architecture (data must be in registers to be processed), <strong>R0–R15</strong>: R0–R12 general purpose, <strong>R13 = SP</strong>, <strong>R14 = LR</strong>, <strong>R15 = PC</strong>.</li><li><strong>Load/store:</strong> <code>LDR Rd, [Rn]</code> (load from address in Rn); <code>STR Rd, [Rn]</code>; with offsets <code>LDR R0, [R1, #4]</code>; write-back <code>LDR R0, [R1, #4]!</code>.</li><li><strong>Data-processing:</strong> <code>MOV R0, #5</code> (immediate), <code>ADD R1, R0, R1</code>, <code>SUB</code>, <code>MUL</code>, <code>AND/ORR/EOR</code>, <code>CMP</code> (sets flags).</li><li><strong>Branches:</strong> <code>B label</code> (unconditional), conditional <code>BEQ</code>, <code>BNE</code>, <code>BGT</code>, <code>BLT</code>, <code>BGE</code>, <code>BLE</code> after <code>CMP</code>; <code>BL sub</code> saves return address in LR; <code>BX LR</code> returns.</li><li><strong>LDR = pseudo-instruction</strong> for loading constants: <code>LDR R0, =0x12345678</code>.</li></ul>
+<p><strong>Example trace:</strong> MOV R0,#3; ADD R1,R0,#4 → R1=7; SUB R0,R1,#1 → R0=6. <strong>Exam Q:</strong> What are R13, R14, R15? <strong>A:</strong> stack pointer, link register, program counter.</p>
+<hr>
+<h2>Week 5 — ARM programming</h2>
+<p><strong>You can:</strong> write small ARM programs with loops, conditionals and subroutines.</p>
+<p><strong>Example: sum 1..10:</strong></p>
+<pre><code>    MOV R0, #0        ; sum
+    MOV R1, #1        ; counter
+loop:
+    ADD R0, R0, R1
+    ADD R1, R1, #1
+    CMP R1, #11
+    BNE loop</code></pre>
+<p><strong>Example: if (R0 &gt; 5) R1=1 else R1=0:</strong></p>
+<pre><code>    CMP R0, #5
+    MOVLE R1, #0
+    MOVGT R1, #1</code></pre>
+<p><strong>Subroutine:</strong></p>
+<pre><code>    BL  print          ; call; return addr in LR
+    ...
+print:
+    ...
+    BX  LR             ; return</code></pre>
+<p><strong>Stack usage:</strong> <code>PUSH {R0-R3, LR}</code> / <code>POP {R0-R3, PC}</code> at the start/end of a subroutine to save/restore registers and return. <strong>Skills to practise:</strong> trace register values line by line; CMP sets flags, condition suffixes read them; loop counter update order.</p>
+<p><strong>Exam Q:</strong> Write an ARM loop that adds R1 to R0 five times. (Sketch: counter R2=5; loop: ADD R0,R0,R1; SUB R2,R2,#1; CMP R2,#0; BNE loop.)</p>
+<hr>
+<h2>Week 6 — x86 basics and comparison with ARM</h2>
+<p><strong>You can:</strong> read simple x86 assembly; state ARM vs x86 differences.</p>
+<ul><li>x86 is <strong>CISC</strong>: variable-length instructions (1–15 bytes), many addressing modes, memory operands allowed directly.</li><li><strong>Registers:</strong> EAX/EBX/ECX/EDX (32-bit), AX/BX/… (16-bit), AL/AH (8-bit); ESP (stack pointer), EBP (frame pointer), EIP (instruction pointer); EFLAGS.</li><li><strong>Instructions:</strong> MOV dest, src; ADD/SUB/IMUL; PUSH/POP (stack grows downward; ESP−4); CMP (sets flags); JMP/JZ/JNZ/JG/JL; CALL/RET; LEA (load effective address); INC/DEC; NEG.</li><li><strong>AT&amp;T vs Intel syntax:</strong> order of operands reversed; we use Intel-style in examples.</li><li><strong>ARM vs x86:</strong> RISC vs CISC; fixed vs variable length; load-store vs memory operands; register count; predicated instructions.</li><li><strong>Example:</strong> <code>mov eax, 5; add eax, 3</code> → EAX=8.</li></ul>
+<p><strong>Exam Q:</strong> State two differences between RISC (ARM) and CISC (x86) instruction sets. <strong>A:</strong> RISC instructions are fixed-length and simple (load/store only for memory); CISC instructions are variable-length and can combine memory operands — so CISC decodes to micro-ops.</p>
+<hr>
+<h2>Week 7 — Memory organisation and addressing</h2>
+<p><strong>You can:</strong> explain memory maps, endianness, and addressing modes.</p>
+<ul><li><strong>Memory map:</strong> address ranges assigned to RAM, ROM, I/O (memory-mapped) — e.g. ROM at 0000H, RAM at 2000H, I/O at 8000H.</li><li><strong>Endianness:</strong> little-endian = LSB at lowest address (x86, ARM default LE); big-endian = MSB first.</li><li><strong>Stack:</strong> grows downward (usually) in ARM/x86; SP points to top; push decrements, pop increments.</li><li><strong>Addressing modes:</strong> immediate (<code>#5</code>), register (<code>R1</code>), indirect (<code>[R1]</code>), with offset (<code>[R1,#4]</code>), pre/post-indexed with write-back (<code>[R1,#4]!</code>), PC-relative (for labels), indexed (<code>[R1,R2]</code>).</li><li><strong>Word alignment:</strong> 32-bit accesses at multiples of 4 (ARM); misaligned access may fault.</li></ul>
+<p><strong>Exam Q:</strong> Explain the difference between immediate, register indirect and indexed addressing with examples. <strong>A:</strong> immediate uses a constant (<code>MOV R0,#5</code>); indirect uses the address held in a register (<code>LDR R0,[R1]</code>); indexed adds a register/offset to a base (<code>LDR R0,[R1,R2]</code> or <code>[R1,#4]</code>).</p>
+<hr>
+<h2>Week 8 — Memory interfacing and I/O</h2>
+<p><strong>You can:</strong> explain how memory and I/O chips connect to a CPU.</p>
+<ul><li><strong>Memory interfacing:</strong> connect address lines to chip address pins; data lines to data bus; RD/WR control; <strong>chip select (CS)</strong> from an address decoder so the chip responds only in its address range.</li><li><strong>Mapping a chip:</strong> e.g. 1 KB RAM = 1024 locations; needs 10 address lines (A0–A9); the remaining high address bits feed the decoder.</li><li><strong>Two 8-bit chips for a 16-bit CPU:</strong> one provides the high byte, one the low byte; A0/byte selects; (as in the M68000 example in the slides).</li><li><strong>I/O methods:</strong></li><li><strong>Programmed I/O (polling):</strong> CPU repeatedly checks status register → simple but wastes cycles.</li><li><strong>Interrupt-driven I/O:</strong> device signals the CPU when ready.</li><li><strong>DMA:</strong> a controller transfers data between I/O and memory without the CPU.</li><li><strong>Memory-mapped I/O vs isolated (port) I/O:</strong> same address space vs separate I/O instructions/address space.</li></ul>
+<p><strong>Exam Q:</strong> Why is a chip-select/decoder needed? <strong>A:</strong> so the memory chip responds only when the CPU addresses the range assigned to it, avoiding bus conflicts (only one device drives data at a time).</p>
+<hr>
+<h2>Week 9 — Interrupts and exception handling</h2>
+<p><strong>You can:</strong> describe the interrupt handling sequence and ISR.</p>
+<ul><li><strong>Interrupt:</strong> an asynchronous signal from a device/exception that makes the CPU suspend the current program and run an <strong>ISR (Interrupt Service Routine)</strong>.</li><li><strong>Sequence:</strong> finish current instruction → check interrupts → save context (PC, flags, registers) → load ISR address (from vector table) → execute ISR → restore context → resume (e.g. <code>SUBS PC, LR, #4</code> or <code>BX LR</code> in ARM).</li><li><strong>ARM exceptions:</strong> Reset, Undefined Instruction, SWI/SVC, Prefetch Abort, Data Abort, IRQ, FIQ. Vector table at 0x00000000 (or VBAR).</li><li><strong>Interrupt vector table:</strong> maps each exception/interrupt to its handler address.</li><li><strong>Masking/priority:</strong> IRQ can be disabled (CPSR I-bit); FIQ higher priority.</li><li><strong>Polling vs interrupts:</strong> polling wastes CPU time; interrupts let the CPU do useful work until a device needs attention.</li><li><strong>ISR rules:</strong> short, save all registers it uses, don't call blocking code.</li></ul>
+<p><strong>Exam Q:</strong> List the steps in servicing an interrupt. <strong>A:</strong> finish the current instruction; save the context (PC/flags/registers); jump to the ISR via the vector table; service the device; restore context; return to the interrupted instruction.</p>
+<hr>
+<h2>Week 10 — Revision and exam practice</h2>
+<ul><li><strong>Key definitions:</strong> microprocessor vs microcontroller; von Neumann; buses; fetch–decode–execute; registers; flags.</li><li><strong>ARM:</strong> registers (R13/14/15), load/store, data processing, branches, loops, subroutines, stack.</li><li><strong>8085:</strong> 8-bit data, 16-bit address (64 KB), AD0–AD7 multiplexed, ALE, control signals.</li><li><strong>x86:</strong> CISC, registers, flags, stack, simple instructions.</li><li><strong>Interfacing:</strong> memory map, chip select, two-chip 16-bit, polling vs interrupt vs DMA.</li><li><strong>Interrupts:</strong> vector table, context save/restore.</li><li>Practise: the app's 116 Micro questions; trace registers for 5-line programs until you can do them without notes.</li></ul>
+<p><strong>Exam tip:</strong> for code/trace questions write the register state after each line; for conceptual questions use the terms (unidirectional, bidirectional, context, vector table).</p>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>
