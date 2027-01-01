@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microprocessors</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>Microprocessors</h1><h1>CSSD 203 — Microprocessors &amp; Microcontrollers</h1>
+<p><strong>The big idea:</strong> <em>Upper-case programming drops out; lowercase programming for real hardware begins.</em> You're programming registers, memory, and I/O — not libraries.</p>
+<h2>The 3 Mental Pictures (the whole course)</h2>
+<ol><li><strong>CPU = a tiny machine</strong> that does <code>fetch → decode → execute</code> forever, one instruction at a time.</li><li><strong>Memory as a grid:</strong> address (column) → data (cell). 1 line = 1 address holding N bits.</li><li><strong>I/O = mailbox:</strong> a register (mailbox slot) the CPU reads/writes; a device writes into that slot (interrupt = "check my mailbox").</li></ol>
+<h2>The 1 Big Table (your course, in 12 rows)</h2>
+<table><tr><th>Concept</th><th>One line</th></tr>
+<tr><td><strong>Instruction</strong></td><td>A binary command: opcode + operand(s). <code>LDR R0, #5</code> = "load 5 into R0."</td></tr>
+<tr><td><strong>Register</strong></td><td>A 32-bit on-chip memory cell (R0–R15 in ARM). Fastest memory.</td></tr>
+<tr><td><strong>PC (Program Counter)</strong></td><td>Register pointing to the next instruction's address.</td></tr>
+<tr><td><strong>ALU</strong></td><td>Adder / subtractor / logical ops. The "math brain."</td></tr>
+<tr><td><strong>Memory bus</strong></td><td>4 parallel wires: address (1-bit), data (N-bit), control (R/W + enable).</td></tr>
+<tr><td><strong>Memory map</strong></td><td>Which address range maps to which peripheral (0x2000 = UART, 0x4000 = timer, etc.).</td></tr>
+<tr><td><strong>Interrupt</strong></td><td>Device grabs CPU: sets an IRQ line; CPU saves state, jumps to ISR, resumes.</td></tr>
+<tr><td><strong>ARM</strong></td><td>RISC: each instr is 32 bits, one instruction per cycle predictable, R0–R15.</td></tr>
+<tr><td><strong>x86</strong></td><td>CISC: variable-length 1–15 byte instrs, many registers + flags, SSE/AVX.</td></tr>
+<tr><td><strong>8085</strong> (classic 8-bit)</td><td>8-bit data bus, 16-bit address (64 KB), A/B/C/D/E/H/L + PC + SP.</td></tr>
+<tr><td><strong>I/O port</strong></td><td>A register the CPU reads/writes to talk to a device (keyboard, UART, etc.).</td></tr>
+<tr><td><strong>Asm tools</strong></td><td>Assembler (asm → obj), linker (obj → exe), <code>crt0</code> = the first code that runs (sets SP, PC).</td></tr>
+</table>
+<h2>ARM Basics (your Week-1/5 deck)</h2>
+<pre><code>LDR  R0, #5          @ load immediate 5 -&gt; R0
+STR  R0, [SP, #-4]!  @ store R0 at SP-4, then SP = SP-4 (write-back)
+ADD  R1, R0, #1      @ R1 = R0 + 1
+MOV  R0, #0          @ mov is ldr # shortcut
+B    .loop           @ branch to label .loop
+CMP  R0, R1           @ compare (sets C/Z flags)
+BL   print           @ branch-and-link to subroutine (saves return addr)
+LDM  SP!, {R0-R7     @ load-multiple pop
+STM  SP!, {R0-R7     @ store-multiple push</code></pre>
+<p><strong>Rules to know:</strong> the <code>!</code> suffix is write-back; <code>[]</code> is memory; <code>#</code> is immediate; <code>R0–R15</code> (R13 = SP, R14 = LR, R15 = PC — special). Flag changes via <code>CMP</code> and <code>CMN</code> only (not via arithmetic).</p>
+<h2>x86 Basics (your Kusswurm book)</h2>
+<pre><code>mov  eax, 5
+add  eax, 3
+push ebp
+sub  esp, 4          @ 4-byte stack slot
+mov  [esp], eax
+imul ebx, 2
+mov  cx, 10
+loopAgain:
+Dec  CX
+JNZ  loopAgain
+call function</code></pre>
+<p><strong>Rules to know:</strong> registers are 32-bit (<code>eax</code>, <code>ebx</code>, etc.) but can be accessed as 16-bit (<code>ax</code>, <code>bx</code>) or 8-bit (<code>al</code>, <code>bh</code>). <code>eax</code> = EAX. Stack grows <em>downward</em> (push = ESP − 4). <code>call</code> pushes return address. <code>jmp</code>/<code>jz</code>/<code>jnz</code>/<code>ja</code>/<code>jb</code> are conditional jumps off the flags register.</p>
+<h2>Memory Interfacing (the Week-3 deck — the hardest paper Q)</h2>
+<p>A 16-bit CPU (say 68000) needs an 8-bit RAM chip. Each chip handles 8 bits; the CPU wants 16. So <strong>two chips per address, side by side:</strong> one handles the high byte (bit 15), one the low byte (bit 7). The address line A0 of the <em>CPU</em> is what selects the chip (byte-select) — A0=0 → low byte active, A0=1 → high byte active. Decode 2 address bits to select among 4 chips for a 32-bit config. That's "memory interfacing."</p>
+<h2>The 5 Exercises (build these in 25-min blocks)</h2>
+<ol><li><strong>ARM: write a 5-line subroutine that copies R0 → R1 (with a comment).</strong> (LDR/LDR via <code>MOV R1, R0</code> is 1 line. For the "5-line" version, also save/restore via SP.)</li><li><strong>ARM: trace the following and say the final R0, R1:</strong> <code>MOV R0,#3</code> / <code>ADD R1,R0,#4</code> / <code>SUB R0,R1,#1</code> → R1=7, R0=6.</li><li><strong>x86: write 5 lines that sum array R[0..3] into EAX</strong> (using EBX as the address register).</li><li><strong>Memory-map sketch:</strong> given a 16-bit address bus and 4-byte-aligned 1 KB banks, how many banks? (2¹⁶/2¹⁰ = 64 banks).</li><li><strong>Interrupt flow:</strong> from "device sets IRQ" to "CPU resumes interrupted program," write the 5 steps. (CPU finishes current instr, samples IRQ, saves PC + flags, jumps to ISR, on <code>EI</code> resumes.)</li></ol>
+<h2>The 3 Papers' Typical Q's</h2>
+<ol><li><strong>Difference between ARM and x86 (5 marks)</strong> — RISC/CISC, fixed/var-len, pipeline simplicity, register count, addressing modes.</li><li><strong>8085 pinout + register file (4 marks)</strong> — AD0–AD7 (multiplexed), RD, WR, DATA/STATUS, XTAL, RESET.</li><li><strong>Write assembly to search for a value in a 10-element array (4 marks)</strong> — loop with <code>CMP</code> + <code>JZ found</code> + <code>JNZ next</code>.</li><li><strong>Explain how an interrupt handler restores context (3 marks)</strong> — <code>LDRM</code> the saved register block, then <code>BX LR</code> (or <code>POP {PC, LR, ...}</code>).</li><li>**What's the role of <code>crt0</code> (2 marks)?** — First code linked into the executable; it sets up the stack pointer and jumps to <code>_start</code> in C. It is what the hardware vector table points at on reset.</li></ol>
+<h2>The Python Tool (in <code>study/practice/exercise.py</code>)</h2>
+<p>A tiny 5-instruction ARM simulator (LDR/ADD/SUB/STR/BR) — you can trace a 5-line ARM program line-by-line and see the register values after each step. This is the fastest way to <em>feel</em> what the CPU is doing.</p>
+<h2>Video Start</h2>
+<p><strong>Neso Academy "Microprocessors" (8085 + ARM intro)</strong> — 8-min "CPU architecture" video. <strong>freeCodeCamp "ARM Assembly Basics" (12 min)</strong> — the cleanest ARM intro on YouTube.</p>
+<p><strong>Say the 12 rows out loud now. That's your Micro in 12 breaths.</strong></p>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

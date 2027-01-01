@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Communications</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>Data Communications</h1><h1>Data Communications &amp; Networks (Data-Comms 5e)</h1>
+<p><strong>The big idea:</strong> <em>How bits get from A to B without getting lost.</em> Layers, protocols, addressing.</p>
+<h2>The OSI 7 Layers (the spine of the whole course — say them 3× a week)</h2>
+<table><tr><th>Layer</th><th>Name</th><th>Unit</th><th>Question it answers</th><th>Example tech</th></tr>
+<tr><td>7</td><td>Application</td><td>—</td><td>"What data?"</td><td>HTTP, SMTP, FTP, SSH</td></tr>
+<tr><td>6</td><td>Presentation</td><td>—</td><td>"What format?"</td><td>SSL/TLS, JPEG, ASCII</td></tr>
+<tr><td>5</td><td>Session</td><td>—</td><td>"Who's talking to whom?"</td><td>netBIOS, RPC</td></tr>
+<tr><td>4</td><td>Transport</td><td>Segment</td><td>"Reliable?"</td><td>TCP (reliable), UDP (fast)</td></tr>
+<tr><td>3</td><td>Network</td><td>Packet</td><td>"Where to?"</td><td>IP, routing</td></tr>
+<tr><td>2</td><td>Data Link</td><td>Frame</td><td>"How to move this hop?"</td><td>Ethernet, Wi-Fi, MAC</td></tr>
+<tr><td>1</td><td>Physical</td><td>Bit</td><td>"How to drive 0/1?"</td><td>Copper, fiber, RF, voltage</td></tr>
+</table>
+<p><strong>Mnemonic:</strong> <strong>A</strong>ll <strong>P</strong>eople <strong>S</strong>eem <strong>T</strong>o <strong>N</strong>eed <strong>D</strong>ata <strong>P</strong>rocessing (7→1 top-down), or <strong>Please </strong>D<strong>on't </strong>T<strong>ell </strong>S<strong>ecrets </strong>P<strong>ublicly </strong>A**cross (1→7).</p>
+<h2>The 4 The Big Numbers (must know cold)</h2>
+<ul><li><strong>TCP</strong> = reliable, ordered, in-order delivery. 3-way handshake (SYN → SYN-ACK → ACK). 4-way close (FIN → ACK → FIN → ACK).</li><li><strong>UDP</strong> = fast, no handshake, no order guarantees, no guaranteed delivery.</li><li><strong>IP</strong> = best-effort routing. IPv4 = 32-bit dotted-quad (192.168.1.1). IPv6 = 128-bit (128 hextets).</li><li><strong>DNS</strong> = names → IPs. Recursive vs. iterative query.</li></ul>
+<h2>The 5 Typical Q's End-Sem Exams Ask</h2>
+<ol><li><strong>Walk the 7 layers name + unit + one tech</strong> (7 marks). The table above.</li><li><strong>Walk the TCP 3-way handshake as a sequence</strong> (4 marks). Client sends SYN (seq=x); server replies SYN+ACK (seq=y, ack=x+1); client sends ACK (ack=y+1). Now both sides have agreed on sequence numbers.</li><li><strong>Difference between IP and MAC addressing</strong> (3 marks). IP = logical, end-to-end (fixed address for host, changes as it roams). MAC = physical, per-hop (rewritten by the switch at every hop). A router uses IP to decide <em>which</em> output port; the switch uses MAC to decide <em>which</em> wire.</li><li><strong>Walk the 4 layers of the TCP/IP model</strong> (4 marks). Application / Transport / Internet / Network Access (the simplified OSI with 4 layers instead of 7). Each maps to the OSI: Application+Presentation+Session = Application; Transport = Transport; Network = Internet; Data Link + Physical = Network Access.</li><li><strong>What's a subnet and why? (3 marks)</strong> — A subnet splits a broadcast domain into smaller ones, using subnet mask (e.g. /24 = 255.255.255.0) → 254 usable hosts per subnet. Smaller broadcast domain = less noise = faster + safer.</li></ol>
+<h2>The 3 Deep Topics (the ones that grade highest)</h2>
+<ol><li><strong>TCP reliable delivery:</strong> sequence numbers + ACKs + retransmit timer. If ACK for packet i doesn't come before the timer, retransmit. Sliding window = how many un-ACKed packets in flight.</li><li><strong>IP fragmentation:</strong> MTU (max transfer unit, e.g. 1500 bytes on Ethernet) — if a packet is bigger than the next link's MTU, the router fragments it (flags: MF=more, DF=no-fragment). The recipient reassembles by ID + fragment offset.</li><li><strong>CSMA/CD (Ethernet) &amp; CSMA/CA (Wi-Fi):</strong> how multiple hosts share one wire without collisions. Each station listens (CS) before sending (MA); Ethernet waits a random back-off on collision (CD); Wi-Fi uses a Request-to-Send / Clear-to-Send handshake (CA).</li></ol>
+<h2>Day Blocks (Networks-specific)</h2>
+<ul><li><strong>A (25 min):</strong> write the 7-layer table from memory. Then the 4 TCP handshake + 4 TCP close.</li><li><strong>B (25 min):</strong> 3 past-paper questions, full written answers.</li><li><strong>C (25 min):</strong> read one section of <em>Data Communications &amp; Network 5e</em> (your big 66 MB PDF) — pick the OSI chapter first.</li><li><strong>R (25 min):</strong> re-explain IP vs MAC out loud.</li></ul>
+<h2>Video Start</h2>
+<p><strong>Professor Messer "CompTIA Network+" (OSI + TCP/IP chapters)</strong> — the most thorough free networking course on YouTube. <strong>Kehinde Hailu "OSI Model Explained" (10 min)</strong> — the fastest mental picture of the 7 layers.</p>
+<p><strong>Say the 7 layers out loud now. That's your Net in 7 breaths.</strong></p>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

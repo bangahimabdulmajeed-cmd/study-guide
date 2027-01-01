@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Logic in Computers</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>Logic in Computers</h1><h1>CSSD 205 — Logic in Computers</h1>
+<p><strong>The big idea:</strong> <em>If-then as a machine.</em> Truth values, truth tables, equivalences, proofs, and predicates — the skeleton on which every CPU branch instruction, every boolean search filter, every access-control rule is built.</p>
+<h2>The 3 Stages (your outline's 4 slides)</h2>
+<ol><li><strong>Foundations of formal logic</strong> — propositions, connectives (∧ ∨ ¬ → ↔), truth tables, well-formed formulas.</li><li><strong>Predicate logic &amp; formal specification</strong> — quantifiers (∀ ∃), variables, predicates, domain, universal vs. existential.</li><li><strong>Equivalences, normal form, tautology checking</strong> — De Morgan, distributive, associative, commutative, absorption; DNF (OR of ANDs), CNF (AND of ORs); "tautology" = true on every row.</li><li><strong>Proof systems</strong> — natural-deduction rules (modus ponens, modus tollens, hypothetical syllogism, addition, simplification, conjunction, disjunctive syllogism); truth-tree (Fitch) proof.</li></ol>
+<h2>The 5 Connectives (must know cold — they appear in every Q)</h2>
+<table><tr><th>Sym</th><th>Name</th><th>Truth condition</th></tr>
+<tr><td>¬</td><td>NOT</td><td>flips</td></tr>
+<tr><td>∧</td><td>AND</td><td>both true</td></tr>
+<tr><td>∨</td><td>OR</td><td>at least one true</td></tr>
+<tr><td>→</td><td>IMPLIES</td><td>false only when T→F</td></tr>
+<tr><td>↔</td><td>IFF</td><td>both same</td></tr>
+</table>
+<h2>The 6 Inference Rules (your proof toolbox)</h2>
+<ol><li><strong>Modus Ponens (MP):</strong> from P and P→Q, get Q.</li><li><strong>Modus Tollens (MT):</strong> from P→Q and ¬Q, get ¬P.</li><li><strong>Hypothetical Syllogism (HS):</strong> from P→Q and Q→R, get P→R.</li><li><strong>Disjunctive Syllogism (DS):</strong> from P∨Q and ¬P, get Q.</li><li><strong>Simplification (Simp):</strong> from P∧Q, get P (or Q).</li><li><strong>Conjunction (Conj):</strong> from P and Q, get P∧Q.</li></ol>
+<p>(Also: Addition P→P∨Q; De Morgan flips across the bar.)</p>
+<h2>The 2 Normal Forms</h2>
+<ul><li><strong>DNF (Disjunctive Normal Form):</strong> OR of ANDs. (e.g. (p∧¬q) ∨ (¬p∧q) = XOR.)</li><li><strong>CNF (Conjunctive Normal Form):</strong> AND of ORs. (e.g. (p∨q) ∧ (p∨¬q) ∧ (¬p∨q) ∧ (¬p∨¬q).)</li></ul>
+<p>A formula is a <strong>tautology</strong> iff it's true on every row; a <strong>contradiction</strong> iff false on every row; <strong>satisfiable</strong> iff true on at least one row.</p>
+<h2>Day Blocks (Logic-specific)</h2>
+<ul><li><strong>A (25 min):</strong> build 2–3 truth tables by hand (p, q, r, up to 8 rows). Verify in the Python checker (<code>study/practice/exercise.py</code>).</li><li><strong>B (25 min):</strong> do a 5-step natural-deduction proof starting from 2 premises. Write every rule name.</li><li><strong>C (25 min):</strong> convert one formula to DNF <em>and</em> one to CNF on paper.</li><li><strong>R (25 min):</strong> re-explain the 6 inference rules out loud, with the form of each.</li></ul>
+<h2>The 6 Q's End-Sem Exams Ask (written to the mark scheme)</h2>
+<ol><li><strong>Build a truth table for (p → q) ∨ (p ∧ ¬q)</strong> (4 marks). Answer: XOR — T/F: T,T→T; T,F→T; F,T→F; F,F→F.</li><li><strong>Prove p∨¬p (law of excluded middle)</strong> (3 marks): assume ¬(p∨¬p); from that, … (Fitch, 4–5 lines, or just cite "p∨¬p is a tautology by definition" — 1 mark — plus a 3-line Fitch for the other 2).</li><li><strong>Convert (p ∧ q) ∨ r to CNF</strong> (3 marks): distribute → (p∨r) ∧ (q∨r).</li><li><strong>Prove by natural deduction: from p→q and p, infer q</strong> (2 marks): 1. p→q (prem); 2. p (prem); 3. q (1,2 MP).</li><li><strong>State De Morgan's laws</strong> (2 marks): ¬(p∧q) ≡ ¬p ∨ ¬q and ¬(p∨q) ≡ ¬p ∧ q.</li><li><strong>Give the domain, predicate, and quantifier form of "Some primes are odd"</strong> (2 marks): domain = ℕ (or ℤ&gt;1); predicate Pr(n) = "n is prime," Odd(n) = "n is odd"; ∃n (Pr(n) ∧ Odd(n)).</li></ol>
+<h2>The Python Checker (built for you, 30 lines, in <code>study/practice/exercise.py</code>)</h2>
+<p>Run it to verify any truth table. It takes a formula over p,q,r (up to 3 vars) and prints: the table, the tautology/contradiction/satisfiable verdict, and the DNF + CNF. You type your answer, the script grades it. Zero setup, pure Python.</p>
+<h2>Video Start</h2>
+<p><strong>Khan Academy "Propositional Logic"</strong> — the gate this whole course opens. Open the "Truth tables" video first (8 min). <strong>Neso Academy "Digital Logic"</strong> — for the tautology + De Morgan bits, which are the same symbols as in a CPU ALU.</p>
+<p><strong>Say the 5 connectives and their truth conditions out loud now. That's your Logic in 5 breaths.</strong></p>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

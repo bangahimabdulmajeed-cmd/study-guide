@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA — CICS 214</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html" style="color:#22c55e">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>📘 CICS 214 — Algorithms &amp; Data Structures</h1><h1>CICS 214 — Algorithms and Data Structures</h1>
+<p><strong>Mid-sem (Group 1, 30 min, Q1–Q16) is in this course. The 4th is THE anchor date.</strong></p>
+<h2>The One-Line Subject Map (say this out loud 3× before you start anything)</h2>
+<blockquote>"A data structure is a container. An algorithm is a recipe for operating on a container. DSA is both. The 16 midsem questions test 5 containers (array, dynamic array, linked list, cycle, queue/deque) and 4 operations (sort, search, insert, asymptotic analysis)."</blockquote>
+<h2>The 5 Containers (your whole exam, in 5 mental pictures)</h2>
+<ol><li><strong>Fixed array</strong> — N boxes, must move items on insert, capacity grows lazily.</li><li><strong>Dynamic array</strong> — array that doubles when full. Amortized Θ(1) append, any single append is Θ(n).</li><li><strong>Linked list</strong> — chain of nodes via <code>next</code>. Insert at front/middle needs the correct 2-line ordering.</li><li><strong>Circular linked list</strong> — <code>last.next</code> points back to <code>first</code>. Traversal stops by <em>identity</em>, not by <code>None</code>.</li><li><strong>Queue / Deque</strong> — a queue is "enter one end, leave the other end." A deque is "either end, pick one for each op."</li></ol>
+<h2>The 4 Operations (the exam's verbs)</h2>
+<ul><li><strong>Sort</strong>: reorder in place, preserve multiset, best Θ(n), worst Θ(n²) for insertion/bubble.</li><li><strong>Search</strong>: linear Θ(n), binary Θ(log n) (requires sorted).</li><li><strong>Insert / Delete</strong>: array = Θ(n) shifts; linked = Θ(1) at known position, Θ(n) to find position.</li><li><strong>Asymptotic</strong>: Θ = tight bound, the dominant term decides.</li></ul>
+<h2>Topic → Question Map (your 4th's Q1–Q16 by topic)</h2>
+<table><tr><th>Q</th><th>Topic</th><th>Container</th><th>Marks</th></tr>
+<tr><td>1</td><td>Sorting contract + correctness</td><td>array</td><td>5</td></tr>
+<tr><td>2</td><td>Insertion sort trace</td><td>array</td><td>5</td></tr>
+<tr><td>3</td><td>Insertion sort best-case Θ(n)</td><td>array</td><td>5</td></tr>
+<tr><td>4</td><td>Asymptotic dominant term</td><td>analysis</td><td>5</td></tr>
+<tr><td>5</td><td>Nested-loop count + Θ(n²)</td><td>analysis</td><td>5</td></tr>
+<tr><td>6</td><td>Fixed array insert</td><td>array</td><td>5</td></tr>
+<tr><td>7</td><td>Dynamic array append</td><td>dynamic array</td><td>5</td></tr>
+<tr><td>8</td><td>Linked list insert bug</td><td>linked list</td><td>5</td></tr>
+<tr><td>9</td><td>Circular list traversal</td><td>circular</td><td>5</td></tr>
+<tr><td>10</td><td>Two-stack ADT equivalence</td><td>ADT</td><td>5</td></tr>
+<tr><td>11</td><td>Array stack push</td><td>array stack</td><td>5</td></tr>
+<tr><td>12</td><td>Shifting array queue</td><td>queue</td><td>5</td></tr>
+<tr><td>13</td><td>Linked queue empty edge case</td><td>queue</td><td>5</td></tr>
+<tr><td>14</td><td>Circular queue wraparound</td><td>circular queue</td><td>5</td></tr>
+<tr><td>15</td><td>Deque FIFO pair + trace</td><td>deque</td><td>5</td></tr>
+<tr><td>16</td><td>find() bug + empty list</td><td>search</td><td>5</td></tr>
+</table>
+<h2>Day-1 Drill (do this before touching anything else)</h2>
+<p>Read this whole file top-to-bottom once. <strong>Say each of the 16 rows out loud</strong>, by the mark allocation. You are not learning yet — you are <em>hearing</em> what the exam will feel like. That 5-minute pass is worth more than 30 minutes of reading.</p>
+<h2>The 4-Question Pattern (universal, DSA-specific)</h2>
+<p>For every topic in this course, ask:</p>
+<ol><li><strong>What does the <em>trace</em> look like on paper?</strong> (a small table)</li><li><strong>What's the <em>time bound</em> and which term dominates?</strong></li><li><strong>What's the <em>edge case</em> that breaks a naive implementation?</strong> (empty list, node count = 1, wraparound, full)</li><li><strong>What does the <em>advisor</em> expect?</strong> (the "why" line, on top of the "what")</li></ol>
+<h2>Your 16 Questions (with what the mark scheme expects)</h2>
+<p>See <code>study/courses/01-dsa/solutions/midsem_group1.md</code> for <strong>every question answered the way the mark scheme expects it.</strong> Read it only <em>after</em> you've attempted Q1–Q16 on paper. If you read it first, you've just cheated yourself out of the muscle memory.</p>
+<h2>How to Use This Course File</h2>
+<ul><li><strong>D1:</strong> 15 min read + say the 16 questions out loud.</li><li><strong>D2–D4:</strong> Q2–Q8 (the array-heavy half, your weakest per your midsem photos).</li><li><strong>D5–D6:</strong> Q9–Q16 (the linked/circular/deque half).</li><li><strong>D7:</strong> timed full midsem, no notes.</li><li><strong>D8+:</strong> past-paper A + past-paper B (groups 2, 3, 4, 5 on the same 16-type set).</li></ul>
+<h2>When You Get Stuck</h2>
+<ul><li>Looping on the <em>trace</em>? Draw the array as a row of 5 boxes, fill in values as you go. Don't do it in your head.</li><li>Looping on <em>asymptotic</em>? Write "dominant term = …" then write O, Ω, Θ separately.</li><li>Looping on <em>empty-list edge</em>? The universal answer: "if <code>len(a) == 0</code>, the loop body never runs and we fall through to the <code>return -1</code>." That one sentence handles 80% of Q16-style bugs.</li></ul>
+<h2>Video Start</h2>
+<p><strong>freeCodeCamp "Data Structures and Algorithms Full Course"</strong> — start at the Stacks/Queues chapter (11 h total, pick the 30 min you need). <strong>Abdul Bari "Binary Search" (8 min)</strong> — watch it once before D13. It's the single cleanest binary-search video on YouTube.</p>
+<p><strong>That's the course. 16 questions. 5 containers. 4 operations. Say it out loud now.</strong></p><div class="card"><a class="btn" href="qa.html">❓ DSA Q&A (16 questions)</a> <a class="btn alt" href="key.html">📝 Full answer key</a></div>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

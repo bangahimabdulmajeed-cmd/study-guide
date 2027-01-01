@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Web Programming</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>Web Programming</h1><h1>Web Programming &amp; Applications (HTML / CSS / JS)</h1>
+<p><strong>The big idea:</strong> <em>HTML is the bones, CSS is the clothes, JS is the muscle.</em> Build a page, dress it, make it move, publish it.</p>
+<h2>The 14-Week Map (matches your outline)</h2>
+<ul><li><strong>Block 1 — Foundations (W1–2):</strong> how the web works (client/server, HTTP, URL, DNS, browser), file systems, dev tools.</li><li><strong>Block 2 — HTML &amp; CSS (W3–6):</strong> semantic HTML5 (headings, lists, forms, tables, media); CSS selectors, box model, Flexbox, Grid, responsive/mobile-first.</li><li><strong>Block 3 — JS (W8–11):</strong> variables, functions, conditionals, loops, arrays, objects; DOM; events; form validation; localStorage; fetch/async-await.</li><li><strong>Block 4 — Ship (W12–14):</strong> Git, GitHub, deploy to a free host; accessibility (WCAG) + performance; group project.</li></ul>
+<h2>The HTML 8 Elements (the 80% of any page)</h2>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="..."&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;...&lt;/title&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Top heading&lt;/h1&gt;
+    &lt;p&gt;A paragraph.&lt;/p&gt;
+    &lt;a href="..."&gt;A link.&lt;/a&gt;
+    &lt;img src="..." alt="..."&gt;
+    &lt;ul&gt;&lt;li&gt;Item&lt;/li&gt;&lt;/ul&gt;
+    &lt;table&gt;...&lt;/table&gt;
+    &lt;form action="..." method="post"&gt;
+      &lt;input type="text" name="q"&gt;
+      &lt;button type="submit"&gt;Go&lt;/button&gt;
+    &lt;/form&gt;
+    &lt;script src="app.js"&gt;&lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p>That's 80% of every page you'll ever build. Memorize the <em>shape</em>.</p>
+<h2>The CSS 5 Selectors (you must know all five)</h2>
+<ol><li><strong>Tag</strong> <code>p { ... }</code> — select by element.</li><li><strong>Class</strong> <code>.card { ... }</code> — select by class (<code>.</code>).</li><li><strong>ID</strong> <code>#header { ... }</code> — select by id (<code>#</code>), unique per page.</li><li><strong>Attribute</strong> <code>input[type="text"] { ... }</code> — select by attribute.</li><li><strong>Combinator</strong> <code>div p { ... }</code> (descendant) / <code>div &gt; p</code> (child) / <code>a + p</code> (sibling) / <code>a ~ p</code> (general sibling).</li></ol>
+<h2>The Flexbox Grid (3 properties that solve layouts)</h2>
+<pre><code>.parent { display: flex; }
+.item-1 { flex: 1; }            /* take 1 share */
+.item-2 { flex: 2; }            /* take 2 shares */
+.parent { gap: 8px; }           /* space between items */</code></pre>
+<p>For a 2-column grid: <code>display: grid; grid-template-columns: 1fr 1fr; gap: 10px;</code>.</p>
+<h2>The 10 Hands-On Projects (your "labs" — build all before exam)</h2>
+<p>Each is a 1–2 file HTML/CSS(+JS) you'll re-build from scratch in 30 min:</p>
+<ol><li><strong>A profile card</strong> (HTML: h1, p, ul, img; CSS: box-model padding, rounded corners).</li><li><strong>A 4-col nav bar</strong> (Flexbox <code>justify-content: space-between</code>).</li><li><strong>A 2-col grid photo gallery</strong> (Grid <code>1fr 1fr</code>, gap, alt text).</li><li><strong>A simple form with 4 fields</strong> (including a select + a textarea).</li><li><strong>A responsive landing page</strong> (mobile-first: base styles, then <code>@media (min-width: 768px)</code>).</li><li><strong>A table with 5 rows / 3 cols</strong> (styled headers, striped rows).</li><li><strong>A media page</strong> (img + video + <code>&lt;audio&gt;</code>).</li><li><strong>JS: a counter button</strong> (<code>onclick</code> increments a variable and re-renders).</li><li><strong>JS: a tiny form validator</strong> (check required fields on submit; show a message).</li><li><strong>JS: a to-do list</strong> (add, list, remove; save to localStorage).</li></ol>
+<h2>The 5 JS Primitives (write these in 2 min)</h2>
+<pre><code>let x = 3;                       // let / const / var
+function f(a, b) { return a + b; }
+for (let i = 0; i &lt; 5; i++) {}
+[1, 2, 3].map(x =&gt; x * 2);
+fetch('https://api.example.com').then(r =&gt; r.json()).then(d =&gt; console.log(d));</code></pre>
+<h2>Day Blocks (Web-specific engine)</h2>
+<ul><li><strong>A (25 min):</strong> build one project from the 10, by hand.</li><li><strong>B (25 min):</strong> write the 5 selectors + 8 elements from memory.</li><li><strong>C (25 min):</strong> read one chapter of the Niederst Robbins <em>Learning Web Design</em> PDF (your <code>Learning Web Design … .pdf</code>) — 5 pages.</li><li><strong>R (25 min):</strong> re-explain one CSS concept (box model, grid, flex) out loud.</li></ul>
+<h2>The 5 Q's End-Sem Exams Ask</h2>
+<ol><li><strong>Explain the request–response cycle</strong> (5 marks): browser → DNS → IP → TCP → HTTP GET → server 200 + HTML → browser parses HTML → CSS/JS → renders.</li><li>**Difference between <code>&lt;div&gt;</code> and <code>&lt;section&gt;</code>** (3 marks): <code>&lt;section&gt;</code> is semantic (a named block, better for a11y + SEO), <code>&lt;div&gt;</code> is a generic container.</li><li><strong>Draw the box model</strong> (3 marks): content → padding → border → margin; <code>box-sizing: border-box</code> means width includes padding+border.</li><li><strong>Why use classes not tags in CSS</strong> (3 marks): one tag selector applies the style to <em>every</em> such tag; a class applies only where you opt in — less collision, more control.</li><li><strong>Write 5 lines of JS that sum an array</strong> (2 marks): <code>const s = [1,2,3,4,5].reduce((a,b) =&gt; a+b, 0); console.log(s);</code>.</li></ol>
+<h2>Video Start</h2>
+<p><strong>freeCodeCamp "HTML &amp; CSS Full Course"</strong> — start at "HTML 5 in 90 min" if your browser's behind. <strong>Programming with Mosh "HTML DOM 101" (5 min)</strong> — fastest way to feel the DOM.</p>
+<p><strong>Say the 8 elements out loud, then the 5 selectors. That's your Web in 13 breaths.</strong></p>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

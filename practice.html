@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html" style="color:#22c55e">Practice</a></div><div class="wrap">
+<h1>🛠 Practice Workbook</h1><p class="small">Output from the cross-course practice workbook (DSA traces, logic, ARM, async).</p><pre>﻿==============================================================
+ Cross-course practice workbook � hands-on, touch it to learn it
+==============================================================
+
+==============================================================
+  1. DSA � Insertion Sort on [8,3,6,2]
+==============================================================
+Input: [8, 3, 6, 2]
+  Pass 1: key=3, shifts=1 -&gt; [3, 8, 6, 2]
+  Pass 2: key=6, shifts=1 -&gt; [3, 6, 8, 2]
+  Pass 3: key=2, shifts=3 -&gt; [2, 3, 6, 8]
+  Sorted: [2, 3, 6, 8]   total shifts=5
+  Expected: after pass1=[3,8,6,2], after pass2=[3,6,8,2]
+  Pass-2 key was 6. Total shifts = 2.
+
+==============================================================
+  2. DSA � Circular Queue Wraparound
+==============================================================
+  enq(30)  buf=[30, None, None, None, None]  front=0 rear=0 count=1
+  enq(40)  buf=[30, 40, None, None, None]  front=0 rear=1 count=2
+  enq(50)  buf=[30, 40, 50, None, None]  front=0 rear=2 count=3
+  deq()    -&gt; 30  buf=[None, 40, 50, None, None]  front=1 rear=2 count=2
+  enq(60)  buf=[None, 40, 50, 60, None]  front=1 rear=3 count=3
+  logical order: [40, 50, 60]   (expected [40, 50, 60])
+
+==============================================================
+  3. DSA � Deque and the FIFO Pair
+==============================================================
+  After [20,30] + ins_front(10) + ins_rear(40): [10, 20, 30, 40]
+  delete_rear() -&gt; 40   deque = [10, 20, 30]
+  delete_front() -&gt; 10   deque = [20, 30]   (final [20,30])
+  FIFO pair = insert_rear + delete_front (one entry, one exit end)
+
+==============================================================
+  4. DSA � Fixed-Array Insert (shift from the back)
+==============================================================
+  Insert 78 at idx=1 in [72,85,64,91] -&gt; [72, 78, 85, 64, 91]
+  Expected [72, 78, 85, 64, 91]. Capacity 6, size went 4-&gt;5.
+
+==============================================================
+  5. DSA � find(): correct version (returns -1 on miss/empty)
+==============================================================
+  find([9, 4, 7], 7) -&gt; 2
+  find([1, 2, 3], 9) -&gt; -1
+  find([], 1) -&gt; -1
+  Note: empty list gives -1 because the loop body never runs.
+
+==============================================================
+  6. LOGIC � Truth Table + Verdict
+==============================================================
+  Formula (p-&gt;q) | (p &amp; ~q)  == XOR:
+    p,q=FF  -&gt;  True
+    p,q=FT  -&gt;  False
+    p,q=TF  -&gt;  True
+    p,q=TT  -&gt;  True
+  Verdict: SATISFIABLE   (XOR: SATISFIABLE, 2 of 4 rows true)
+  Formula p | (~p &amp; q):
+    p,q=FF  -&gt;  False
+    p,q=FT  -&gt;  True
+    p,q=TF  -&gt;  True
+    p,q=TT  -&gt;  True
+  Verdict: SATISFIABLE
+
+==============================================================
+  7. MICRO � ARM trace (4 instructions)
+==============================================================
+    MOV R0,#3                            -&gt; R0=3  R1=0  R2=0  PC=0
+    ADD R1,R0,#4                         -&gt; R0=3  R1=7  R2=0  PC=0
+    SUB R0,R1,#1                         -&gt; R0=6  R1=7  R2=0  PC=0
+  Final R0=6 R1=7
+  Expected chain: R0=3, R1=7, R0=6 (a chained micro-op trace).
+  (Sim supports MOV / ADD / SUB / LDR / STR � enough for any 5-line exam trace.)
+
+==============================================================
+  8. ASYNC � async problem solver (the Q16 find, async)
+==============================================================
+  find_async([9, 4, 7], 7) -&gt; 2
+  find_async([1, 2, 3], 5) -&gt; -1
+  find_async([], 1) -&gt; -1
+  find_async([5, 5, 5, 5], 5) -&gt; 0
+
+==============================================================
+ Done. Replay by running: python exercise.py
+==============================================================
+
+</pre>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

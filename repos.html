@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FOCIS-GCTU repos</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html">DSA</a><a href="courses.html" style="color:#22c55e">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>FOCIS-GCTU GitHub Repository Catalog</h1>
+<p><strong>What's here:</strong> <code>github.com/GCTU</code> (org) has <strong>zero public repos</strong>. The real content is <code>github.com/orgs/FOCIS-GCTU/repositories</code> — a <strong>GitHub Classroom hub</strong>.</p>
+<p><strong>The one finding that matters:</strong> everything in FOCIS-GCTU is for a single course —</p>
+<blockquote><strong>CSSD-204 — Scripting Languages (Python), 2026.</strong></blockquote>
+<p><strong>698 repos total = 9 starter templates + 689 student forks.</strong> No lecture slides, outlines, or exam papers live here. The gold is the **starter template + its <code>*_test.py</code><em>* for each of 7 assignments: the test file </em>is* the marking key (it embeds the exact reference algorithm and the exact expected output lines).</p>
+<hr>
+<h2>The 7 Assignments (the whole course, in order)</h2>
+<p>Each starter is a skeleton <code>.py</code> + a <code>*_test.py</code> that a grader runs with <code>python -m pytest</code>. Your job: fill in the skeleton so every test passes.</p>
+<table><tr><th>#</th><th>Assignment (repo)</th><th>Starter file</th><th>What it teaches</th><th>The mark scheme (in the test)</th></tr>
+<tr><td>A1</td><td><code>2026-cssd-204-assignment-1</code> (initials)</td><td><code>initials.py</code></td><td>Basic program, main(), I/O</td><td><code>initials_test.py</code> checks <code>main()</code> runs + file exists</td></tr>
+<tr><td>A2</td><td><code>2023-assignment-2</code> (easter)</td><td><code>easter_date.py</code></td><td>Arithmetic, <code>%</code> and <code>//</code></td><td><code>easter_date_test.py</code> embeds <code>expected_easter(year)</code> — full anonymous-Gregorian algorithm</td></tr>
+<tr><td>A3</td><td><code>2023-assignment-3-decision-making</code> (zeller)</td><td><code>zeller.py</code></td><td>if/elif, conditionals</td><td><code>zeller_test.py</code> embeds <code>expected_day_of_week()</code> — full Zeller's congruence</td></tr>
+<tr><td>A4</td><td><code>assignment-4-control-structure</code> (dice)</td><td><code>dice.py</code></td><td>Loops, while, seed/random</td><td><code>dice_test.py</code> checks exact intro line + prompts for seed &amp; rounds</td></tr>
+<tr><td>A5</td><td><code>assignment-5-functions</code> (rps)</td><td><code>rps.py</code></td><td>Functions (6 required)</td><td><code>rps_test.py</code> asserts 6 function names + exact "I pick Paper." output</td></tr>
+<tr><td>A6</td><td><code>assignment-6-files</code> (teamwins)</td><td><code>team_wins.py</code></td><td>File I/O, read lines</td><td><code>team_wins_test.py</code> checks exact "does not exist"/"did not appear" messages</td></tr>
+<tr><td>A7</td><td><code>assignment-7-list</code> (racko)</td><td><code>racko.py</code></td><td>Lists, game loop, full app</td><td><code>racko_test.py</code> asserts the ENTIRE 30-line game transcript byte-for-byte</td></tr>
+</table>
+<p><strong>The other 2 template repos are near-duplicates:</strong></p>
+<ul><li><code>2023-assignment-1-SowahKwame</code> — the 2023 version of A1 (has a longer <code>README.md</code> + <code>.github/</code>).</li><li><code>focis-gctu-cs-cssd-204-scripting-languages-2026-cssd-204-assignment-1-initials</code> — the "official" 2026 A1 with <code>tud_test_base.py</code>.</li></ul>
+<hr>
+<h2>The Test Harness (how your code is actually graded)</h2>
+<p>Every starter ships <code>tud_test_base.py</code> (~30 lines). It **monkey-patches <code>input()</code> and <code>print()</code>** so the grader can feed scripted keyboard input and capture every printed line:</p>
+<pre><code>import builtins
+input_values = []
+print_values = []
+def mock_input(s):
+    print_values.append(s)      # every input prompt IS captured as "output"
+    return input_values.pop(0)
+builtins.input = mock_input
+builtins.print = lambda s: print_values.append(s)</code></pre>
+<p><strong>Consequence for you:</strong> the mark scheme is <em>exact string matching</em>. A trailing space, a missing blank line, or a differently-worded prompt = a failed test. The <code>*_test.py</code> files list the <strong>exact expected strings</strong> — read them as the rubric, not as "just tests."</p>
+<hr>
+<h2>The 689 Forks = 689 Model Answers</h2>
+<p>Each fork is a student's submission to one of the 7 assignments, named <code>2026-cssd-204-assignment-1-&lt;github-username&gt;</code>. These are <strong>working solutions you can read as model answers</strong> — but read them <em>after</em> you attempt the assignment, or you lose the learning. The highest-value ones to study: any fork whose name is a short, clean username with a green "passed" badge history.</p>
+<p><strong>How to find a good model answer for an assignment:</strong></p>
+<ol><li>Go to <code>https://github.com/orgs/FOCIS-GCTU/repositories?q=&lt;assignment-stem&gt;</code></li><li>Filter by the assignment stem (e.g. <code>assignment-5-functions</code>).</li><li>Open 2–3 forks, look at their <code>rps.py</code> — compare <em>your</em> answer to theirs.</li></ol>
+<hr>
+<h2>Checked-Out (local clones, ready to work on)</h2>
+<p>The 8 starter repos are shallow-cloned under:</p>
+<pre><code>study/repos/checked-out/
+  initial0/   (2026 A1 initials)
+  initial1/   (2023 A1 initials, with README)
+  easter/     (A2)
+  zeller/     (A3)
+  dice/       (A4)
+  rps/        (A5)
+  teamwins/   (A6)
+  racko/      (A7)</code></pre>
+<p><strong>To start an assignment:</strong></p>
+<pre><code>cd "C:\Users\user\Downloads\program slides\study\repos\checked-out\&lt;dir&gt;"
+# read the *_test.py first — that's the rubric
+# then edit the skeleton *.py
+# then run:
+&amp; "C:\Users\user\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" -m pytest -q</code></pre>
+<blockquote>Note: if <code>pytest</code> isn't installed, run the test directly: <code>&amp; "...\python.exe" -m unittest &lt;test_file_name_without_.py&gt;</code> (or install <code>pytest</code>).</blockquote>
+<hr>
+<h2>Why this is the highest-value source you sent</h2>
+<ul><li><strong>The test files give you the <em>exact</em> A+ rubric</strong> — no guessing what the grader wants.</li><li><strong>They're executable</strong> — you write code, run the test, watch it go green. That's hands-on in its purest form.</li><li><strong>The 689 forks give you unlimited worked examples</strong> for the 7 assignment types.</li></ul>
+<p>The only catch: it's CSSD-204 (Scripting Languages), which is <strong>not</strong> among the 7 courses I originally mapped. It's the <strong>8th course</strong> in your program. Its full guide is at <code>study/courses/08-scripting/course.md</code>.</p>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

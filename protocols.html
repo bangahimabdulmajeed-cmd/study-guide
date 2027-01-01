@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Protocols</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html" style="color:#22c55e">Home</a><a href="dsa.html">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>Protocols — The Rules That Keep Your Brain From Bailing</h1>
+<p>These are the operational rules for 4 weeks of real, focused, A+ study. Read them once. Then <em>do</em> them.</p>
+<hr>
+<h2>1. Attention-Friendly Protocol (for a jumping mind)</h2>
+<p>Your mind moves. That's fine. These rules work <em>with</em> that, not against it.</p>
+<h3>The 25-Minute Block</h3>
+<ul><li><strong>Start:</strong> write the one number you're doing. "Today: Q3, Q8, Q12."</li><li><strong>Body:</strong> stand, pace, whiteboard. If you're sitting and the mind starts to wander, <strong>stand up</strong>.</li><li><strong>End (last 2 min):</strong> say out loud what you did and what the next 25-min block will cover.</li><li><strong>Break 5 min:</strong> NO phone. Water, walk, look out the window. Phone = 50-min rabbit hole.</li></ul>
+<h3>The "Jumping" Rule</h3>
+<p>When you catch your brain drifting mid-block:</p>
+<ol><li><strong>Say</strong> (out loud or quietly) "back."</li><li><strong>Write</strong> on the page, in red, what you were just thinking about (one word).</li><li><strong>Continue</strong> from where you stopped.</li></ol>
+<p>You're not losing the thought — you're <em>filing</em> it. That's what a good engineer does with an interruption: acknowledge, log, resume.</p>
+<h3>The "No Second Phone" Rule</h3>
+<ul><li>Phone in another room during a block, full stop.</li><li>One glance at a "quick message" becomes a 40-min TikTok spiral.</li></ul>
+<hr>
+<h2>2. Q&amp;A Format (your standard way to learn)</h2>
+<p>For any topic, use this 3-question format. It works for DSA, Logic, Micro, Networks, etc.</p>
+<pre><code>Q1: What is this, in one sentence, in *my* words?
+    (If you can't say it in one sentence, you don't know it yet.)
+
+Q2: Give one small example or code.
+    (Touch it. Trace it. Run it. Write 5 lines.)
+
+Q3: Why does it fail if I do X instead?
+    (This question is what earns the A+.)</code></pre>
+<p>Filling all three per topic, per day, per course, is what wins the semester.</p>
+<hr>
+<h2>3. Audio Protocol</h2>
+<p>You asked for audio. Here's how to use the audio you'll generate.</p>
+<h3>When to listen</h3>
+<ul><li><strong>On the bus / walking / gym</strong> — when your eyes are available but not needed.</li><li><strong>Between blocks</strong> — use the 5-min break as a 5-min audio break if the topic is complex.</li><li><strong>Before sleep</strong> — 10 min of audio on the day's Block-1 topic. It consolidates.</li></ul>
+<h3>How to listen</h3>
+<ul><li><strong>Pass 1 (passive):</strong> just listen, like a podcast. Don't take notes.</li><li><strong>Pass 2 (active):</strong> pause every 2–3 minutes and say out loud what just got said, as if explaining to a friend.</li><li><strong>Pass 3 (next day):</strong> listen one more time <em>while doing Block 4 review</em>. That's how it sticks.</li></ul>
+<h3>What to generate</h3>
+<p>The notes in <code>courses/NN-&lt;slug&gt;/*.md</code> are written in a TTS-friendly style (short sentences, no tables in the audio-section lines). Run <code>study/audio/tts.py &lt;course&gt;</code> to get a <code>.mp3</code> per course. It's the <em>audio version of the topic map + 3 example questions per topic.</em></p>
+<hr>
+<h2>4. Video Protocol</h2>
+<p>You asked for video. Here's the short list of channels/playlists, pre-tagged with the exact video to open first.</p>
+<table><tr><th>Course</th><th>YouTube Playlists (best first)</th></tr>
+<tr><td>DSA (CICS 214)</td><td><strong>freeCodeCamp</strong> "Data Structures and Algorithms Full Course" (~11 h) — pick the chapter: <em>Stacks, Queues, Deques, Linked Lists, Asymptotic Notation, Insertion Sort, Binary Search.</em> Open "Binary Search Algorithm" (Abdul Bari) first — 8 min, sets the tone.</td></tr>
+<tr><td>SAD</td><td><strong>CS Dojo</strong> "Software Engineering" + <strong>simplilearn</strong> "Agile, Scrum, Kanban." Open "Waterfall vs Agile vs Scrum — 10 minute crash" first.</td></tr>
+<tr><td>Web</td><td><strong>freeCodeCamp</strong> "HTML &amp; CSS Full Course" (11 h). Open "HTML DOM 101" (Programming with Mosh, 5 min) first.</td></tr>
+<tr><td>Logic</td><td><strong>Neso Academy</strong> "Digital Logic" playlist + <strong>Khan Academy</strong> "Propositional Logic." Open "Truth Tables" (Khan, 8 min) first.</td></tr>
+<tr><td>Micro</td><td><strong>Neso Academy</strong> "Microprocessors" (8085 + ARM fundamentals). Open "ARM Assembly Basics" (freeCodeCamp, 12 min) first.</td></tr>
+<tr><td>Networks</td><td><strong>Professor Messer</strong> "CompTIA Network+" (the OSI + TCP/IP chapters carry over). Open "OSI Model Explained" (Kehinde Hailu or NetworkChuck, 10 min) first.</td></tr>
+<tr><td>Cyber Law</td><td><strong>Harvard Law (CyberSecurity &amp; Privacy) series</strong> + <strong>LectricLaw</strong> short clips. Open "What is Cyber Law — 8 min" first.</td></tr>
+</table>
+<blockquote><strong>If YouTube isn't reachable on your network</strong>, this machine can also pull <em>offline</em> video sources later — say the word, I'll build a "downloaded offline" playlist per course.</blockquote>
+<hr>
+<h2>5. The Exam-Day Protocol</h2>
+<h3>DSA Mid-Sem (the 4th) — 30 min, Group 1, Q1–Q16</h3>
+<ul><li><strong>0–2 min:</strong> breathe. Read all 16 questions once without writing. Note which 5 are "I know these cold."</li><li><strong>2–12 min:</strong> do the 5 you know cold first. Bank easy marks.</li><li><strong>12–27 min:</strong> do the 5 you're "okay" on. Write the <em>trace</em> (a small table) before the answer, then write the answer.</li><li><strong>27–30 min:</strong> do the best 6 of the 6 unknowns — write the best partial for each. Partial marks add up.</li><li><strong>Checklist on submit:</strong> every trace has <em>both</em> the table AND the "why"; every code question has <code>return -1</code> / <code>return</code> lines that handle the empty / miss case; every asymptotic question says "Θ(big-O-term) because the dominant term is…"</li></ul>
+<h3>End-of-Sem — each course</h3>
+<ul><li><strong>Same 30-min pattern.</strong> The habit transfers.</li></ul>
+<h3>Universal Exam Rule</h3>
+<p><strong>Never leave a question blank.</strong> A blank = 0. A partial with reasoning = at least a third of the marks, often more.</p>
+<hr>
+<h2>6. Memory Protocol (why you'll remember it in 4 weeks)</h2>
+<p>The one rule that does it all: <strong>re-explain don't re-read.</strong></p>
+<p>Every time you "review" a topic:</p>
+<ul><li><strong>Don't</strong> open the notes.</li><li><strong>Do</strong> close them and say it out loud as if teaching.</li><li><strong>Then</strong> check: where did you get stuck? Those are the exact 2–3 points you actually need to re-study.</li></ul>
+<p>This is called active recall. It's not a cliche. It measurably beats re-reading every single time in the literature (Roediger &amp; Karpicke, 2006; Dunlosky et al., 2013). Four weeks is exactly long enough to build the habit.</p>
+<h3>The 1-3-7 Spacing Rule</h3>
+<ul><li><strong>Day 0:</strong> learn.</li><li><strong>Day 1:</strong> re-explain (Block 4 does this for you, built in).</li><li><strong>Day 3:</strong> one more re-explain (W2 schedule).</li><li><strong>Day 7:</strong> one more re-explain (W3 schedule) — usually you'll find it's automatic.</li></ul>
+<hr>
+<h2>7. The "I'm Stuck" Protocol</h2>
+<p>Get stuck on one problem for &gt; 20 min? That's a block, not a grind. Do this:</p>
+<ol><li><strong>Step 3:</strong> pick the <em>next</em> question. Come back later.</li><li><strong>Step 7:</strong> if it's an <em>entire topic</em> that's foggy, say "I need the video" and watch the 8–12 min first video for that topic. Don't re-read.</li><li><strong>Step 30:</strong> if still stuck, mark it <code>!! unknown</code> in the worksheet and move on. The 4th's DSA midsem is what matters — if a particular question type is foggy for you on the 4th, you'll know by W2 and can target it.</li></ol>
+<p>You cannot get A+ on a topic you don't know. You <em>can</em> get A+ on the 15 topics you do know plus partials on the 2 you don't. <strong>A+ is a volume play, not a single-battle play.</strong></p>
+<hr>
+<h2>8. The Anti-Slop Rules (your exact words, operationalized)</h2>
+<p>You said "slop" about classes and "hustle" about attention. Translated to study:</p>
+<ul><li><strong>No "I'll read it later."</strong> Every block says the block number + the topic on paper <em>before</em> it starts.</li><li><strong>No "I'll just skim."</strong> If a topic gets a block, it gets <em>done</em> — code traced, question written, said out loud.</li><li><strong>No "I'll catch up on Monday."</strong> Today's Block 4 is yesterday's review. You can't skip a link in the chain.</li><li><strong>No "I'll do 8 hours one day to make up for 0 the day before."</strong> The engine is 4×25 a day, every day. That's the deal.</li></ul>
+<p>Work <em>with</em> the brain, not against it. The semester ends in X weeks. The plan fits in the time you have. Go.</p>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

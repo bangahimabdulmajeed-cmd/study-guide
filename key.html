@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DSA Answer Key</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html" style="color:#22c55e">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>CICS 214 — Mid-Sem Group 1, Q1–Q16, Full Answer Key</h1>
+<p><em>Do NOT read this until you've attempted the questions on paper, blindly, at least twice. Read it for the "what the mark scheme expects" framing — full answers are here.</em></p>
+<hr>
+<h2>Q1. Sorting routine returns <code>[1,4,4,5]</code> for input <code>[4,1,4]</code></h2>
+<p><strong>(a) Why this output fails the sorting problem (3 marks).</strong> A correct sorting routine returns a <em>permutation</em> of its input, in ascending (or specified) order. The input <code>[4,1,4]</code> has the multiset {1,4,4}. The output <code>[1,4,4,5]</code> has the multiset {1,4,4,5} — a different multiset (length 4 vs. 3; <code>5</code> was never in the input). Any correct sort preserves the multiset; it may only reorder. This output both adds an element and changes the length, so it violates the sorting contract.</p>
+<p><strong>(b) Why successive successful runs don't prove correctness (2 marks).</strong> Correctness is a <em>universal</em> claim (∀ valid inputs, output is a sorted permutation). One counterexample (∃ input that produces <code>[1,4,4,5]</code>) falsifies the universal. A routine that passes on sorted inputs, small inputs, or every input you happen to try can still be wrong for one you haven't tried — that's exactly the phenomenon the question illustrates. "Passes on the examples I tested" ≠ "correct for every valid instance."</p>
+<hr>
+<h2>Q2. Insertion sort on <code>[8, 3, 6, 2]</code></h2>
+<p><strong>(a) Full array after each of the first two outer-loop passes (3 marks).</strong> Zero-based, j = outer index, key = A[j], right-shift greater elements:</p>
+<ul><li>Start:          <code>[8,   3,   6,   2]</code></li><li><strong>Pass 1</strong> j=1, key=3: 8&gt;3 shift → <code>[3,   8,   6,   2]</code></li><li><strong>Pass 2</strong> j=2, key=6: 8&gt;6 shift, 3&lt;6 stop → <code>[3,   6,   8,   2]</code></li></ul>
+<p>(Full run for reference: Pass 3 j=3, key=2 → <code>[2, 3, 6, 8]</code>.)</p>
+<p><strong>(b) Total right-shifts across the two passes; key on pass 2 (2 marks).</strong></p>
+<ul><li>Pass 1: one shift (8). Pass 2: one shift (8). <strong>Total = 2 right-shifts.</strong></li><li>Key on the second pass is <strong>6</strong> (A[2] before the pass).</li></ul>
+<hr>
+<h2>Q3. "Insertion sort on an already-sorted array is Θ(1)"</h2>
+<p><strong>(a) Three kinds of work that still occur on each outer pass (3 marks).</strong></p>
+<ol><li>The loop-control work: the counter increment and the <code>j &lt; n</code> boundary check.</li><li>The single failed comparison <code>A[j-1] &gt; key</code> that halts the inner while-loop immediately.</li><li>Bookkeeping: storing <code>key = A[j]</code> and the eventual <code>A[pos] = key</code> placement (a no-op write, but still executed).</li></ol>
+<p><strong>No items are shifted</strong>, but the control flow + one comparison + one write happen on each of the n−1 passes.</p>
+<p><strong>(b) Correct best-case tight bound (2 marks).</strong> <strong>Θ(n)</strong>, not Θ(1). The work is proportional to the number of outer passes, each O(1), repeated Θ(n) times ⇒ total Θ(n). (An implementation <em>could</em> short-circuit with <code>if A[j-1] &lt;= A[j]: continue</code> to skip the inner loop — still Θ(n) comparisons, still Θ(n) total, never Θ(1) because the n−1 control steps remain.)</p>
+<hr>
+<h2>Q4. T(n) = 6n² + 4n + 9</h2>
+<p><strong>(a) Tight asymptotic bound and the term that determines it (2 marks).</strong> <strong>Θ(n²)</strong>; the n² term (coefficient 6) dominates as n → ∞. Equivalently T(n) is O(n²) and Ω(n²) ⇒ Θ(n²).</p>
+<p><strong>(b) Assess each claim (3 marks).</strong></p>
+<ul><li><strong>T(n) ∈ O(n)?</strong> <strong>No.</strong> n grows slower than n², so for any c &gt; 0, 6n² + 4n + 9 &gt; c·n once n &gt; (4c+9)/(6).</li><li><strong>T(n) ∈ Ω(n²)?</strong> <strong>Yes.</strong> For n ≥ 1, 6n² + 4n + 9 ≥ 6n², so c = 6, n₀ = 1 works.</li><li><strong>T(n) ∈ O(2ⁿ)?</strong> <strong>Yes.</strong> 2ⁿ outgrows any polynomial; for n large, 6n² + 4n + 9 ≤ c·2ⁿ for any c ≥ 6.</li></ul>
+<hr>
+<h2>Q5. Nested loops</h2>
+<pre><code>for i in range(1, n):
+    for j in range(i):
+        count += 1</code></pre>
+<p><strong>(a) Count when n = 5 (3 marks).</strong> count = Σ of (i from 1..4) of i = 1 + 2 + 3 + 4 = <strong>10</strong>. (Note: when i=1, the inner range(1) runs once; when i=4, range(4) runs 4 times.)</p>
+<p><strong>(b) Tight running-time bound (2 marks).</strong> count = n(n−1)/2 = <strong>Θ(n²)</strong>.</p>
+<hr>
+<h2>Q6. Fixed array, cap 6, size 4, <code>[72,85,64,91]</code>, insert 78 at index 1</h2>
+<p><strong>(a) Element moves in safe execution order + occupied result (3 marks).</strong> Move <strong>backward</strong> (else you overwrite): <code>91 → idx 4</code>, <code>64 → idx 3</code>, <code>85 → idx 2</code>; then <code>78 → idx 1</code>. Occupied after: **<code>[72, 78, 85, 64, 91]</code>**, size 5.</p>
+<p><strong>(b) Why capacity does not increase (2 marks).</strong> Capacity is 6 and size went 4 → 5, still ≤ capacity. A fixed array only grows (reallocates + copies) when an operation would make size exceed capacity. Here there's a free slot, so no reallocation.</p>
+<hr>
+<h2>Q7. Dynamic array, size 4, capacity 4, growth rule doubles capacity</h2>
+<p><strong>(a) Append 78 — new size and capacity (3 marks).</strong> <strong>size = 5, capacity = 8</strong> (doubled from 4).</p>
+<p><strong>(b) Why this append is Θ(n) while an append with a spare slot is Θ(1) (2 marks).</strong> This append must (1) allocate a new block of 8 slots, (2) copy all 4 existing elements, (3) free the old block ⇒ work = Θ(size) = Θ(n). A spare-slot append only writes 1 element ⇒ Θ(1). The doubling strategy makes the <em>amortized</em> cost Θ(1) by spreading this Θ(n) spike over the preceding Θ(n) cheap appends, but <strong>this particular call</strong> does Θ(n) real work.</p>
+<hr>
+<h2>Q8. Linked-list insertion bug</h2>
+<p>List <code>72 → 85 → 64 → None</code>; <code>current</code> = node(85); <code>new_node</code> holds 78, <code>new_node.next = None</code>.</p>
+<pre><code>current.next = new_node         # line 1
+new_node.next = current.next    # line 2  (BUG)</code></pre>
+<p><strong>(a) Resulting links; why 64 is unreachable from head (3 marks).</strong> After line 1: the 85-node's <code>next</code> is now <code>new_node</code> (78). After line 2, RHS reads <code>current.next</code>, which is <em>now</em> <code>new_node</code> (not 64), so <code>new_node.next = new_node</code> — a <strong>self-loop</strong> at 78. Nothing now points to the 64-node (its only in-edge was 85.next, which got overwritten by line 1). <strong>64 is leaked</strong>; from head you reach 72 → 85 → 78 → 78 → …</p>
+<p><strong>(b) Correct two assignments, in required order (2 marks).</strong></p>
+<pre><code>new_node.next = current.next    # FIRST: save the old successor
+current.next  = new_node        # SECOND: re-point current</code></pre>
+<p>You must save the old successor <em>before</em> overwriting <code>current.next</code>.</p>
+<hr>
+<h2>Q9. Circular singly-linked list <code>10, 20, 30</code> (last → head; head → 10)</h2>
+<p>**(a) Why a traversal that stops only when <code>current is None</code> never finishes (2 marks).** In a circular list no node has <code>next == None</code> — the last node's <code>next</code> points back to head. So <code>while current is not None</code> is true forever; the traversal cycles 10 → 20 → 30 → 10 → … infinitely.</p>
+<p><strong>(b) Python traversal that prints each value exactly once (3 marks).</strong></p>
+<pre><code>def traverse(head):
+    if head is None:
+        return
+    current = head
+    while True:
+        print(current.data)
+        current = current.next
+        if current is head:      # completed one full loop
+            break</code></pre>
+<p>(Alternative: loop a known length <code>n</code> times.)</p>
+<hr>
+<h2>Q10. Two stack implementations (array vs. linked nodes)</h2>
+<p><strong>(a) Observable behaviour both must preserve after push(10), push(20), peek(), pop() (3 marks).</strong> LIFO. After push(10) then push(20): <code>peek()</code> → <strong>20</strong>; <code>pop()</code> removes and returns <strong>20</strong>, leaving 10 on top. A second <code>pop()</code> returns 10, leaving the stack empty. Both implementations must return the same peek/pop values and agree on the terminal empty state (and report/raise identically on a pop of an empty stack).</p>
+<p>**(b) Why the ADT doesn't require the same representation of <code>top</code> (2 marks).<em>* An ADT specifies </em>observable behaviour*, not internal structure. Clients can't tell which representation is in use — same inputs give same outputs and same error conditions — so the implementations are interchangeable. <code>top</code> may be an integer index, a node pointer, or a sentinel; only its public meaning ("the most-recent un-popped element") is part of the contract.</p>
+<hr>
+<h2>Q11. Array stack, <code>stack = [None]*capacity</code>, <code>top = -1</code>, <code>_is_full()</code> defined</h2>
+<p>**(a) <code>push(value)</code> using <code>global</code> (3 marks).**</p>
+<pre><code>def push(value):
+    global top, stack
+    if _is_full():
+        print("Stack overflow")
+        return
+    top = top + 1
+    stack[top] = value</code></pre>
+<p>**(b) Why <code>stack[top] = value</code> must follow the increment of <code>top</code> (2 marks).** <code>top</code> is the <em>index of the last occupied slot</em> (−1 = empty), so the next free slot is <code>top + 1</code>. Increment-first makes <code>top</code> point to that free slot, so <code>stack[top] = value</code> writes into the correct freshly-freed slot. Assigning first would write to the old <code>top</code> (the current last item's slot, or −1 when empty) — overwriting a live value or writing out of bounds.</p>
+<hr>
+<h2>Q12. Shifting array queue, capacity 5, empty. Trace enqueue(10), enqueue(20), enqueue(30), dequeue(), enqueue(40)</h2>
+<p><em>front stays 0, rear = last occupied, removed slots cleared to None; a dequeue shifts the tail left by one.</em></p>
+<p><strong>(a) Trace with returned value, final storage (3 marks).</strong></p>
+<table><tr><th>Operation</th><th>storage (0..4)</th><th>front, rear</th><th>returned</th></tr>
+<tr><td>start</td><td>[N, N, N, N, N]</td><td>0, −1</td><td>—</td></tr>
+<tr><td>enq(10)</td><td>[10, N, N, N, N]</td><td>0, 0</td><td>None</td></tr>
+<tr><td>enq(20)</td><td>[10, 20, N, N, N]</td><td>0, 1</td><td>None</td></tr>
+<tr><td>enq(30)</td><td>[10, 20, 30, N, N]</td><td>0, 2</td><td>None</td></tr>
+<tr><td>dequeue()</td><td>[20, 30, N, N, N]</td><td>0, 1</td><td><strong>10</strong></td></tr>
+<tr><td>enq(40)</td><td>[20, 30, 40, N, N]</td><td>0, 2</td><td>None</td></tr>
+</table>
+<p><strong>(b) How many items shift during the dequeue; tight cost for n items (2 marks).</strong> <strong>2 items</strong> (20 and 30) shift left by one slot during the dequeue. A dequeue of an n-item shifting array queue shifts up to (count − 1) items ⇒ <strong>Θ(n)</strong> per dequeue (the "shifting" design's cost, contrasted with the circular queue's Θ(1)).</p>
+<hr>
+<h2>Q13. Linked queue with exactly one node</h2>
+<p><strong>(a) Updates required when dequeue() removes this node (3 marks).</strong> Save <code>value = front.data</code>; set <code>front = front.next</code> (which is <code>None</code>); **also set <code>rear = None</code>** (the sole node is gone, so both pointers must be reset); return <code>value</code>.</p>
+<p>**(b) Remaining representation error if <code>front</code> becomes None but <code>rear</code> is not reset (2 marks).** The two-pointer invariant (front is None ⟺ rear is None) is broken: the queue "says" empty via front but <code>rear</code> still dangles at a dead node. Any subsequent <code>enqueue</code> that does <code>rear.next = new_node</code> either crashes (None arithmetic) or silently desynchronizes the front/rear pointer logic; and a later dequeue on the "empty" queue may not raise as it should. The desync makes empty-testing ambiguous.</p>
+<hr>
+<h2>Q14. Fixed circular queue, capacity 5, storage <code>[N, N, 30, 40, 50]</code>, front=2, rear=4, count=3</h2>
+<p><strong>(a) After enqueue(60) then dequeue() — returned value, final front/rear/count/logical order (3 marks).</strong></p>
+<ul><li>enqueue(60): rear = (4+1) mod 5 = 0 → storage <code>[60, N, 30, 40, 50]</code>, front=2, rear=0, count=4.</li><li>dequeue(): value = storage[front] = <strong>30</strong>; storage[2]=None; front = (2+1) mod 5 = 3.</li><li>Final: storage <code>[60, N, N, 40, 50]</code>, <strong>front=3, rear=0, count=3</strong>, logical order <strong>[40, 50, 60]</strong>.</li></ul>
+<p><strong>(b) Wraparound calculation and why no item shifts (2 marks).</strong> <code>rear = (rear + 1) mod capacity</code> = (4+1) mod 5 = <strong>0</strong> — the mod wraps 4→0 instead of stepping off the array. No element is copied; only the pointers advance in place and the write lands on the slot whose old owner was already dequeued. That's why each op is <strong>Θ(1)</strong> — contrast the shifting array queue of Q12 (Θ(n) per dequeue).</p>
+<hr>
+<h2>Q15. Deque initially <code>[20, 30]</code> (front → rear)</h2>
+<p><strong>(a) Trace insert_front(10), insert_rear(40), delete_rear(), delete_front() — both removed values, final contents (3 marks).</strong></p>
+<ul><li>insert_front(10): <code>[10, 20, 30]</code></li><li>insert_rear(40): <code>[10, 20, 30, 40]</code></li><li>delete_rear(): returns <strong>40</strong> → <code>[10, 20, 30]</code></li><li>delete_front(): returns <strong>10</strong> → final <strong>[20, 30]</strong></li></ul>
+<p><strong>(b) Pair of deque operations that implements FIFO queue, justified (2 marks)._insert_rear + delete_front</strong> (or symmetrically, insert_front + delete_rear). Either pair has exactly one <em>entry</em> end and one <em>exit</em> end, so items enter at one end and leave at the other in the same cyclic order = FIFO. Using the <strong>same</strong> end for both (e.g. insert_front + delete_front) gives LIFO (a stack), not a queue.</p>
+<hr>
+<h2>Q16.</h2>
+<pre><code>def find(a, target):
+    for i in range(len(a)):
+        if a[i] == target:
+            return i
+    return -1</code></pre>
+<p>**(a) State its result for <code>find([9, 4, 7], 7)</code> and explain the fault (2 marks).<strong> </strong>Result = 2<em>* (7 is at index 2 — the returned value is correct here). The question's target fault (the common mark-scheme version) is the </em>missing* guaranteed <code>return -1</code> for the not-found / empty-list case in weaker variants: if the trailing <code>return -1</code> were absent, a miss would return <code>None</code> instead of −1. As written, the function is correct for this input; the "fault" the examiner is probing is the empty-list / not-found contract — confirm against your lecture notes which fault your mark scheme scores.</p>
+<p><strong>(b) Rewrite correctly, including an empty list (3 marks).</strong></p>
+<pre><code>def find(a, target):
+    for i in range(len(a)):      # empty a → loop body runs 0 times
+        if a[i] == target:
+            return i
+    return -1                     # reached on a miss AND on an empty list</code></pre>
+<p>This returns the <strong>first</strong> matching index (the loop breaks at the first <code>== target</code> and never scans past it), returns <strong>−1</strong> when the target is absent, and handles the <strong>empty list</strong> safely (the <code>range(0)</code> loop doesn't execute; control falls straight to <code>return -1</code>).</p>
+<hr>
+<h2>Scoring Notes for Self-Grading on the 4th</h2>
+<ul><li>Qs with <strong>trace tables</strong> (Q2, Q12, Q14, Q15): the mark scheme rewards the <em>table</em> (the array state at each step) — always draw 5 boxes and fill them.</li><li>Qs with <strong>code</strong> (Q8, Q11, Q16): include the edge-case line (return -1 / handle empty) explicitly; that's the 2nd mark.</li><li><strong>Asymptotic</strong> Qs (Q3, Q4, Q5, Q7): always name the <strong>dominant term</strong> and justify O vs Ω vs Θ with a growth-rate sentence.</li><li><strong>Conceptual</strong> Qs (Q1, Q10, Q13): write the contract (permutation / ADT behaviour / invariant) in one full sentence, then the counterexample or invariant-break as a second sentence.</li></ul>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>

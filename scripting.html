@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scripting Languages</title><link rel="stylesheet" href="style.css"></head>
+<body><div class="topbar"><a href="index.html">Home</a><a href="dsa.html">DSA</a><a href="courses.html">Courses</a><a href="qa.html">Q&A</a><a href="audio.html">Audio</a><a href="video.html">Videos</a><a href="practice.html">Practice</a></div><div class="wrap">
+<h1>Scripting Languages</h1><h1>CSSD-204 — Scripting Languages (Python) 2026</h1>
+<p><strong>Source of truth:</strong> the FOCIS-GCTU GitHub Classroom repos (cloned under <code>study/repos/checked-out/</code>). This course is 100% hands-on — 7 programming assignments, graded by <code>pytest</code>.</p>
+<h2>The Big Idea</h2>
+<blockquote>"A scripting language is a language you <em>run</em> to get a job done, not compile to ship. Python is the course's vehicle. You learn it by writing 7 small programs, each one unit-tested to death."</blockquote>
+<h2>The 7 Assignments (in order — do them in this order, don't skip)</h2>
+<h3>A1 — <code>initials.py</code> (Basic I/O)</h3>
+<p><strong>Prompt:</strong> ask for a person's full name, print their initials in UPPERCASE. **Rubric (<code>initials_test.py</code>):** <code>main()</code> exists, runs, and the file exists. (The real grader checks the <em>output shape</em>, not just existence — see the 2023 <code>README</code> for the exact prompt.) <strong>Skill:</strong> <code>input()</code>, <code>print()</code>, <code>str.upper()</code>, <code>.split()</code>.</p>
+<h3>A2 — <code>easter_date.py</code> (Arithmetic)</h3>
+<p><strong>Prompt:</strong> given a year, print the date of Easter (month, day) using the <strong>anonymous Gregorian algorithm</strong>. **Rubric (<code>easter_date_test.py</code>):** <code>expected_easter(year)</code> — the test file contains the FULL reference algorithm in 30 lines. Your program must reproduce it exactly. <strong>Skill:</strong> <code>%</code>, <code>//</code>, integer math, operator precedence.</p>
+<h3>A3 — <code>zeller.py</code> (Decision-making)</h3>
+<p><strong>Prompt:</strong> given month/day/year, print the day of the week using <strong>Zeller's congruence</strong>. **Rubric (<code>zeller_test.py</code>):** <code>expected_day_of_week(month, day, year)</code> — the test contains the full algorithm, including the special case where <strong>January=13 and February=14 of the <em>previous</em> year</strong>. <strong>Skill:</strong> <code>if/elif/else</code>, the month→number mapping.</p>
+<h3>A4 — <code>dice.py</code> (Control structure / loops)</h3>
+<p><strong>Prompt:</strong> simulate the dice game of <strong>craps</strong>. Ask "Do you want to set the seed?", "Enter the number of rounds to run:", then play N rounds. **Rubric (<code>dice_test.py</code>):** checks <code>main()</code> exists, exact intro line <code>"This program simulates the dice game of craps."</code>, seed prompt, round prompt. <strong>Skill:</strong> <code>while</code>, <code>random</code>, seeding, state flags.</p>
+<h3>A5 — <code>rps.py</code> (Functions)</h3>
+<p><strong>Prompt:</strong> rock-paper-scissors against the computer. Reads name, number of rounds, seed, and R/P/S choice. **Rubric (<code>rps_test.py</code>):<strong> </strong>six required functions** — <code>main, get_input, play_rounds, get_computer_choice, get_result, print_results</code> — and exact output <code>"I pick Paper."</code> / <code>"Olivia won 0 rounds."</code>. <strong>Skill:</strong> function decomposition, <code>random.choice</code>, list of choices.</p>
+<h3>A6 — <code>team_wins.py</code> (File I/O)</h3>
+<p><strong>Prompt:</strong> read a <code>.txt</code> file of game results, then report how many games a given team won. **Rubric (<code>team_wins_test.py</code>):** exact messages — <code>"cfb05_s_e does not exist. Ending program."</code> (missing file) and <code>"Texas did not appear in any games."</code> (team not found). Data files: <code>cfb05_e.txt</code>, <code>mlb12_e.txt</code>, <code>wbb12_e.txt</code>, etc. <strong>Skill:</strong> <code>open()</code>, <code>readlines()</code>, <code>str.split()</code>, <code>if/elif</code> on tokens.</p>
+<h3>A7 — <code>racko.py</code> (Lists + full game loop)</h3>
+<p><strong>Prompt:</strong> implement the <strong>Rack-O</strong> card game — draw/discard, replace cards, goal is ascending order in a rack of 5–10 slots. **Rubric (<code>racko_test.py</code>):<strong> asserts the </strong>entire 30-line game transcript byte-for-byte<strong> (instructions, seed, rack size, each player's turn, every prompt and "not in your rack" message). The strictest of all 7. </strong>Skill:** lists, loops, nested state, <code>random</code>, string formatting.</p>
+<hr>
+<h2>The Grading Model (know it to get the A+)</h2>
+<ol><li>**<code>tud_test_base.py</code> monkey-patches <code>input()</code> and <code>print()</code>** so the grader feeds scripted inputs and captures every printed line.</li><li><strong>Grading = exact string match.</strong> A missing blank line, a trailing space, or a reworded prompt fails the test.</li><li>**Read the <code>*_test.py</code> BEFORE you code.** It contains the exact expected strings AND (for A2/A3) the full reference algorithm. That's the rubric.</li><li><strong>Run it yourself</strong> after every edit: <code>python -m pytest -q</code> (or <code>python -m unittest</code>).</li></ol>
+<hr>
+<h2>Your Day Blocks for CSSD-204 (hands-on, 4×25 min)</h2>
+<ul><li><strong>A (25 min):</strong> read one <code>*_test.py</code> end-to-end. Highlight every <code>assertEqual</code>/<code>assertIn</code> string — those are the exact outputs you must hit.</li><li><strong>B (25 min):</strong> write/finish the skeleton <code>*.py</code>. Run the test. Fix until green.</li><li><strong>C (25 min):</strong> open a <strong>student fork</strong> of that assignment (see <code>repos/index.md</code>), compare their solution to yours, note what they did better.</li><li><strong>R (25 min):</strong> re-explain out loud the <em>algorithm</em> the test encodes (e.g. "Easter = the anonymous Gregorian algorithm: lunar_cycle = year % 19, …").</li></ul>
+<h2>The 7 Skills → the 7 Exam Question Types (end-of-sem)</h2>
+<ol><li><strong>A1</strong> → "Write a program that reads X and prints Y."</li><li><strong>A2</strong> → "Trace this integer arithmetic and give the result."</li><li><strong>A3</strong> → "Convert this if/elif logic into a truth condition."</li><li><strong>A4</strong> → "Explain what <code>random.seed</code> does and why we seed."</li><li><strong>A5</strong> → "Write a function with this signature and return value."</li><li><strong>A6</strong> → "Write code that opens a file and counts occurrences."</li><li><strong>A7</strong> → "Trace this list-manipulation loop and give the final list."</li></ol>
+<h2>Video Start</h2>
+<p><strong>freeCodeCamp "Python for Beginners"</strong> (4 h) — but you don't need it all; the 7 assignments ARE the course. Watch only when stuck. <strong>Corey Schafer "Python Unit Testing" (10 min)</strong> — understand <code>pytest</code> before A1.</p>
+<h2>Get Started (right now)</h2>
+<pre><code>cd "C:\Users\user\Downloads\program slides\study\repos\checked-out\initial0"
+# 1) read initials_test.py  (the rubric)
+# 2) fill in initials.py
+# 3) run:
+&amp; "C:\Users\user\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe" -m pytest -q</code></pre>
+<p><strong>Say the 7 assignment names out loud now. That's your Scripting Languages in 7 breaths.</strong></p>
+<p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
+</div></body></html>
