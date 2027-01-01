@@ -120,6 +120,56 @@ def pop():
 <hr>
 <h2>Week 10 — Exam technique and mixed revision</h2>
 <ul><li>Draw small tables for traces (5 boxes for an array; front/rear/count for queues).</li><li>For complexity: write the dominant term and why; compare growth.</li><li>For code: always handle the empty/full edge case.</li><li>For conceptual questions: state the contract/invariant, then the counterexample.</li><li>Practise the real CICS 214 midsem questions Q1–Q16 (see the answer key) and the 95-question quiz bank in the app.</li></ul>
-<p><strong>Self-check:</strong> Can you state the tight bound for each: linear search, binary search, insertion sort (best/worst), shifting dequeue, circular queue enqueue, dynamic append (amortised)? ✍</p><div class="card"><a class="btn" href="qa.html">❓ DSA Q&A (16 questions)</a> <a class="btn alt" href="key.html">📝 Full answer key</a></div>
+<p><strong>Self-check:</strong> Can you state the tight bound for each: linear search, binary search, insertion sort (best/worst), shifting dequeue, circular queue enqueue, dynamic append (amortised)? ✍</p>
+<hr>
+<p>&lt;!-- DIAGRAMS SECTION APPENDED --&gt;</p>
+<h2>Diagrams — DSA</h2>
+<p><strong>Insertion sort on [8, 3, 6, 2] (indices 0–3)</strong></p>
+<pre><code>Start          Pass 1 (key 3)     Pass 2 (key 6)     Pass 3 (key 2)
+idx: 0 1 2 3   idx: 0 1 2 3       idx: 0 1 2 3       idx: 0 1 2 3
+    [8][3][6][2]   [3][8][6][2]       [3][6][8][2]       [2][3][6][8]
+                    ^ 8 shifts right   ^ 8 shifts right   ^ 8,6,3 shift right</code></pre>
+<p><strong>Dynamic array doubles when full</strong></p>
+<pre><code>size=4 cap=4:   [1][2][3][4]              (full)
+append 5:       allocate cap 8: [1][2][3][4][5][_][_][_]   copy 4 + write 5  -&gt; Θ(n)
+next appends:   write into spare slot   -&gt; Θ(1)</code></pre>
+<p><strong>Linked list — insert 78 after node 85</strong></p>
+<pre><code>head
+  |          current
+  v            v
+[72|•] -&gt; [85|•] -&gt; [64|None]
+              |          ^
+              | line 1   | line 2  must save 64 first
+              v          |
+            [78|•] ------+
+
+correct:  new_node.next = current.next   (78 -&gt; 64)
+          current.next  = new_node      (85 -&gt; 78)
+wrong:    current.next = new_node ; new_node.next = current.next -&gt; 78 -&gt; 78 (64 lost)</code></pre>
+<p><strong>Stack (LIFO)</strong></p>
+<pre><code>       push(20) -&gt; top
+       +----+
+top -&gt; | 20 |   peek() = 20, pop() = 20
+       +----+
+       | 10 |   then pop() = 10
+       +----+
+       |None|   empty: top = -1
+       +----+</code></pre>
+<p><strong>Shifting array queue vs circular queue</strong></p>
+<pre><code>Shifting queue (cap 5)
+  [10][20][30][_][_]  dequeue -&gt; returns 10, shift left -&gt; [20][30][_][_][_]  rear 1  Θ(n)
+Circular queue (cap 5)  front=2 rear=4  storage [ _ ][ _ ][30][40][50]  count=3
+  enqueue(60): rear=(4+1)%5=0 -&gt; [60][ _ ][30][40][50]  count=4
+  dequeue():   returns storage[2]=30, front=(2+1)%5=3, storage[2]=None
+  final:       [60][ _ ][ _ ][40][50]  front=3 rear=0 count=3  order [40,50,60]  O(1)</code></pre>
+<p><strong>Circular singly linked list</strong></p>
+<pre><code>head -&gt; [10|•] -&gt; [20|•] -&gt; [30|•]
+          ^                     |
+          +---------------------+     (last.next = head; no None)
+Traverse: cur=head; print; cur=cur.next; stop when cur is head again</code></pre>
+<p><strong>Deque [20,30]</strong></p>
+<pre><code>insert_front(10): [10,20,30]    insert_rear(40): [10,20,30,40]
+delete_rear() -&gt; 40 : [10,20,30]    delete_front() -&gt; 10 : [20,30]
+FIFO queue = insert_rear + delete_front</code></pre><div class="card"><a class="btn" href="qa.html">❓ DSA Q&A (16 questions)</a> <a class="btn alt" href="key.html">📝 Full answer key</a></div>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

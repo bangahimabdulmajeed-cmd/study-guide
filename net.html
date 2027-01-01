@@ -106,5 +106,81 @@
 <ul><li><strong>Network criteria (how good is a network):</strong> <strong>performance</strong> (throughput, delay), <strong>reliability</strong> (availability, failure rate), <strong>security</strong> (protection from unauthorised access/damage).</li><li><strong>Network types:</strong> LAN (building/campus), MAN (city), WAN (country/world — Internet); also PAN (personal, e.g. Bluetooth) and peer-to-peer (P2P).</li><li><strong>Topologies:</strong> bus, star, ring, mesh, tree, hybrid.</li><li><strong>Switched vs broadcast networks:</strong> switched = point-to-point links through switches/routers; broadcast = shared medium (all devices hear the message).</li><li><strong>Protocols and standards:</strong> a protocol defines rules; standards (de facto, de jure, e.g. IEEE, ISO, IETF) ensure interoperability.</li><li><strong>OSI vs TCP/IP models:</strong> OSI = 7-layer reference model; TCP/IP = 4-layer practical Internet model (Application, Transport, Internet, Network Access).</li></ul>
 <h2>6. Quick questions</h2>
 <ol><li>List the five components of a data communication system. ✍</li><li>Define the four characteristics of effective data communication. ✍</li><li>What is jitter? ✍</li><li>Distinguish simplex, half-duplex and full-duplex with one example each. ✍</li><li>Name the three network criteria. ✍</li></ol>
+<hr>
+<p>&lt;!-- DIAGRAMS SECTION APPENDED --&gt;</p>
+<h2>Diagrams — Networks</h2>
+<p><strong>OSI 7-layer stack + encapsulation</strong></p>
+<pre><code>+-------------------------------+   &lt;- data
+| 7 Application (HTTP, SMTP)    |
++-------------------------------+
+| 6 Presentation (TLS, JPEG)    |
++-------------------------------+
+| 5 Session                     |
++-------------------------------+
+| 4 Transport  -&gt; SEGMENT       |   TCP/UDP header + data
++-------------------------------+
+| 3 Network    -&gt; PACKET        |   IP header + segment
++-------------------------------+
+| 2 Data Link  -&gt; FRAME         |   MAC header + packet + FCS
++-------------------------------+
+| 1 Physical   -&gt; BITS          |
++-------------------------------+
+
+Sending:   Application -&gt; ... -&gt; Physical (each layer adds its header)
+Receiving: Physical -&gt; ... -&gt; Application (headers stripped in reverse)</code></pre>
+<p><strong>TCP/IP model vs OSI</strong></p>
+<pre><code>OSI 7 layers                TCP/IP 4 layers
+7 Application  \            +------------------------+
+6 Presentation  }---------&gt; | Application            |
+5 Session      /            +------------------------+
+4 Transport   ------------&gt; | Transport              |
+3 Network     ------------&gt; | Internet               |
+2 Data Link   \             +------------------------+
+1 Physical     }----------&gt; | Network Access (Link)  |
+                            +------------------------+</code></pre>
+<p><strong>TCP three-way handshake / close</strong></p>
+<pre><code>Client                        Server
+  | ---- SYN (seq=x) ---------&gt; |
+  | &lt;--- SYN+ACK (seq=y,a=x+1)- |
+  | ---- ACK (ack=y+1) -------&gt; |   connection established (data flows both ways)
+  | ...                          |
+  | ---- FIN -----------------&gt; |
+  | &lt;--- ACK ------------------ |
+  | &lt;--- FIN ------------------ |
+  | ---- ACK -----------------&gt; |   closed</code></pre>
+<p><strong>ARP (resolve IP -&gt; MAC on LAN)</strong></p>
+<pre><code>Host A wants to send to 192.168.1.5 -&gt; does not know MAC
+A: "Who has 192.168.1.5?"  (broadcast)
+B: "I do, my MAC is 00:1A:2B:..."  (unicast reply)
+A caches the MAC in its ARP table</code></pre>
+<p><strong>Router vs switch vs hub</strong></p>
+<pre><code>        +-------------------+
+        |      Router       |  L3: forwards packets by IP, routes between networks
+        +----+---------+----+
+             |         |
+         +---v---+  +--v----+
+         |Switch1|  |Switch2|
+         +--+--+-+  +-+--+--+
+     +------+  |      |  +------+
+     |         |      |         |
+   [PC1]     [PC2]  [PC3]     [PC4]
+ HUB = L1 repeats to all ports (one collision domain)
+ SWITCH = L2 forwards frames by MAC, each port isolated
+ ROUTER = L3 connects different networks, NAT, default gateway</code></pre>
+<p><strong>Subnet /24</strong></p>
+<pre><code>192.168.1.0/24  -&gt; 255.255.255.0   network bits 24, host bits 8
+  192.168.1.0   network address
+  192.168.1.1 - 192.168.1.254  usable hosts (254)
+  192.168.1.255 broadcast</code></pre>
+<p><strong>CSMA/CD (Ethernet) vs CSMA/CA (Wi-Fi)</strong></p>
+<pre><code>CSMA/CD: listen -&gt; free? send -&gt; collision? send jam, random backoff, retry
+CSMA/CA: listen -&gt; free? send (optional RTS/CTS handshake), ACK, random backoff
+Wi-Fi cannot listen while transmitting -&gt; it AVOIDS collisions</code></pre>
+<p><strong>DNS resolution (hierarchy)</strong></p>
+<pre><code>Browser -&gt; Resolver -&gt; Root -&gt; .com TLD -&gt; authoritative (example.com) -&gt; IP
+              ^ cache the answer</code></pre>
+<p><strong>Packet journey (outbound)</strong></p>
+<pre><code>App -&gt; TCP segment -&gt; IP packet -&gt; Ethernet frame -&gt; bits -&gt; Switch -&gt; Router -&gt; Internet
+Each hop: MAC header rewritten; IP addresses stay end-to-end</code></pre>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

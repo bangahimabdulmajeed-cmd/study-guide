@@ -128,5 +128,69 @@ body { margin: 0; font-family: system-ui, sans-serif; background: #0f172a; color
 <p><strong>You can:</strong> use Git/GitHub, deploy a static site, and audit accessibility/performance.</p>
 <ul><li><strong>Git:</strong> version control. <code>git init</code> → <code>git add .</code> → <code>git commit -m "msg"</code> → <code>git push</code>. <strong>Branch:</strong> <code>git checkout -b feature</code>; merge back; <strong>clone</strong> copies a repo; <strong>pull</strong> gets updates.</li><li><strong>GitHub:</strong> remote hosting; Pull Requests for review; issues; Actions for CI.</li><li><strong>Deployment:</strong> push a static site to a repo, connect Vercel/Render; every push builds and deploys. Or GitHub Pages.</li><li><strong>Accessibility (WCAG):</strong> perceivable (alt text, contrast), operable (keyboard, focus), understandable (labels, clear language), robust (semantic HTML). The 4 POUR principles.</li><li><strong>Performance:</strong> compress images, lazy-load (<code>loading="lazy"</code>), minimise CSS/JS, use a CDN, reduce requests.</li><li><strong>Project checklist:</strong> semantic HTML, responsive CSS, JS interactivity (DOM + events + form validation), data (fetch or localStorage), accessible, deployed, commits from every member, README.</li></ul>
 <p><strong>Exam Q:</strong> Describe how you would deploy a static site. <strong>A:</strong> create a GitHub repo, push files (git init/add/commit/remote/push), connect the repo on Vercel/Render (build command empty, publish directory root), platform builds and serves at a public URL, and redeploys on every push.</p>
+<hr>
+<p>&lt;!-- DIAGRAMS SECTION APPENDED --&gt;</p>
+<h2>Diagrams — Web</h2>
+<p><strong>Request–response cycle</strong></p>
+<pre><code>Browser                         DNS                    Web Server
+   |  lookup example.com -------&gt; |                        |
+   |  &lt;------ IP address ---------|                        |
+   |  TCP connect / TLS ----------------------------------&gt; |
+   |  HTTP GET /index.html ------------------------------&gt;  |
+   |  &lt;---------------- 200 OK + HTML --------------------- |
+   |  parse HTML, fetch CSS/JS/images --------------------&gt; |
+   |  build DOM + CSSOM -&gt; layout -&gt; paint                  |</code></pre>
+<p><strong>HTML document tree (DOM)</strong></p>
+<pre><code>html
+├── head
+│   ├── meta charset
+│   ├── title
+│   └── link stylesheet
+└── body
+    ├── header -&gt; h1
+    ├── nav -&gt; a, a
+    ├── main -&gt; section -&gt; article -&gt; h2, p
+    └── footer</code></pre>
+<p><strong>CSS box model</strong></p>
+<pre><code> +---------------------------- margin ----------------------------+
+ |  +------------------------- border -------------------------+  |
+ |  |  +---------------------- padding ---------------------+  |  |
+ |  |  |  +------------------- content -----------------+   |  |  |
+ |  |  |  |                 width x height               |   |  |  |
+ |  |  |  +----------------------------------------------+   |  |  |
+ |  |  +-----------------------------------------------------+  |  |
+ |  +-----------------------------------------------------------+  |
+ +-----------------------------------------------------------------+
+box-sizing: border-box  =&gt; width includes content + padding + border</code></pre>
+<p><strong>Flexbox vs Grid</strong></p>
+<pre><code>Flexbox (one direction)             Grid (two directions)
+[Item A][Item B][Item C]            +--------+--------+
+display:flex; gap:10px              |  A     |  B     |
+                                    +--------+--------+
+                                    |  C     |  D     |
+                                    +--------+--------+</code></pre>
+<p><strong>Responsive layout (mobile-first)</strong></p>
+<pre><code>Mobile (&lt; 768px)          Desktop (&gt;= 768px)
++----------+              +--------+--------+
+|  Header  |              | Header |  Nav   |
++----------+              +--------+--------+
+|  Nav     |              |  Card1 | Card2  |
++----------+              +--------+--------+
+|  Card 1  |              |  Card3 | Card4  |
++----------+              +--------+--------+
+|  Card 2  |              @media (min-width: 768px) { ... }
++----------+</code></pre>
+<p><strong>Form submit -&gt; validation -&gt; fetch -&gt; DOM update</strong></p>
+<pre><code>User fills form -&gt; submit event -&gt; e.preventDefault()
+   -&gt; check required/format -&gt; error? show message : continue
+   -&gt; fetch(url, {method:'POST', body})  (await)
+   -&gt; res.json() -&gt; build DOM elements -&gt; append -&gt; show success</code></pre>
+<p><strong>Async fetch sequence</strong></p>
+<pre><code>main()            fetch(url)              server
+  |------------------&gt;  GET ------------&gt; |
+  |  await (paused)                      | process
+  | &lt;------------------ 200 JSON -------- |
+  |  data = await res.json()
+  |  update DOM -&gt; render()</code></pre>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

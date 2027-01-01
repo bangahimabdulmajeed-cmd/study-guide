@@ -135,5 +135,64 @@ finally:
 <h2>Week 10 — The 7 assignments (CSSD 204) walkthrough</h2>
 <ul><li><strong>A1 initials:</strong> read full name, print initials in uppercase. Key: <code>name.split()</code> → for each word take <code>[0].upper()</code>; join with <code>"".join(...)</code>.</li><li><strong>A2 easter_date:</strong> the anonymous Gregorian algorithm — integer maths only: <code>lunar_cycle = y % 19; century = y // 100; …</code>; output the month and day. Copy the reference formula from the test file.</li><li><strong>A3 zeller:</strong> Zeller's congruence — convert month names to numbers; <strong>January = 13, February = 14 of the previous year</strong>; compute <code>w = (d + (13*(m+1))//5 + y + y//4 + y//400 - y//100) % 7</code>; map 0–6 → Saturday–Friday.</li><li><strong>A4 dice/craps:</strong> read seed and number of rounds; use <code>random.seed(seed)</code>; simulate rolls with <code>random.randint(1,6)</code>; follow the exact prompts/messages in the test.</li><li><strong>A5 rps:</strong> six functions required: <code>main, get_input, play_rounds, get_computer_choice, get_result, print_results</code>; computer choice via <code>random.choice</code>; print exactly what the tests expect.</li><li><strong>A6 team_wins:</strong> read the data file; missing file → the exact "does not exist" message; team not found → the exact "did not appear" message; count wins; print the result line.</li><li><strong>A7 racko:</strong> a full game loop — draw or take discard, replace a card in the rack, keep racks ascending to win; the test asserts the whole transcript so follow the exact prompts and messages.</li></ul>
 <p><strong>Approach for every assignment:</strong> read the <code>*_test.py</code> first (it is the rubric) → write the smallest working function → run the test → fix messages/spacing exactly → handle edge cases (empty input, missing file). <strong>Exam Q:</strong> What is the purpose of the provided <code>*_test.py</code> files? <strong>A:</strong> they are the automated tests that check your program's exact behaviour and output — they show what the marker expects and let you verify your solution (run with pytest/unittest).</p>
+<hr>
+<p>&lt;!-- DIAGRAMS SECTION APPENDED --&gt;</p>
+<h2>Diagrams — Python</h2>
+<p><strong>Program execution</strong></p>
+<pre><code>source.py  --interpreter (python)--&gt;  bytecode  --&gt;  output (print) / errors (traceback)
+     ^ read input() from user / files</code></pre>
+<p><strong>Variable -&gt; value box</strong></p>
+<pre><code>name  ------&gt; "Ama"
+age   ------&gt; 20
+scores ----&gt; [70, 85, 92]   (list, mutable)</code></pre>
+<p><strong>if / elif / else flow</strong></p>
+<pre><code>        +-------------+
+        | condition 1 |
+        +------+------+
+          True | False
+               v
+       [ block 1 ]    check condition 2 ...
+          |
+          v
+        done</code></pre>
+<p><strong>for loop over a list</strong></p>
+<pre><code>items = ["a","b","c"]
+iteration 1: item="a" -&gt; body
+iteration 2: item="b" -&gt; body
+iteration 3: item="c" -&gt; body
+done</code></pre>
+<p><strong>Function call</strong></p>
+<pre><code>caller: result = add(2, 3)
+           |  args go in
+           v
+       +-----------------+
+       | def add(a, b):  |
+       |     return a+b  |  --&gt; return value 5
+       +-----------------+
+           |
+           v
+caller: result = 5</code></pre>
+<p><strong>List indexing / slicing</strong></p>
+<pre><code>list:  [10, 20, 30, 40, 50]
+index:   0   1   2   3   4
+         -5  -4  -3  -2  -1
+a[1:4] -&gt; [20,30,40]   (start 1, stop 4 exclusive)</code></pre>
+<p><strong>Dictionary</strong></p>
+<pre><code>student = { "name": "Ama", "age": 20 }
+              key         value
+student["name"] -&gt; "Ama"
+student.get("x") -&gt; None  (no KeyError)</code></pre>
+<p><strong>File read / with</strong></p>
+<pre><code>open("data.txt") -&gt; for line in f -&gt; strip -&gt; split -&gt; convert -&gt; process
+with closes the file automatically (even on error)</code></pre>
+<p><strong>try / except flow</strong></p>
+<pre><code>try:  n = int(input()) ; x = 10/n
+         success -&gt; else
+except ValueError:  show "not a number"
+except ZeroDivisionError: show "cannot divide by zero"
+finally: always runs (e.g. cleanup)</code></pre>
+<p><strong>Assignment workflow (pytest)</strong></p>
+<pre><code>read *_test.py (rubric) -&gt; write function -&gt; run pytest -&gt; pass? done
+                                         fail -&gt; read failure -&gt; fix output/edge -&gt; rerun</code></pre>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

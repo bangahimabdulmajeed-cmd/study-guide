@@ -161,5 +161,72 @@ print:
 <ul><li><strong>Instruction vs assembler directive:</strong> an instruction is a machine operation the CPU fetches/decodes/executes (<code>MOV AX, BX</code>, <code>ADD AX, CX</code>); a <strong>directive</strong> is a command to the assembler only (<code>NUM1 DB 25H</code>, <code>END</code>) — it defines data or controls assembly, not executed by the CPU.</li><li><strong>8086 loop trace:</strong> <code>MOV AX,0; MOV CX,4; L1: ADD AX,CX; LOOP L1</code> → runs 4 times: AX = 4, 7, 9, A (000AH); CX becomes 3,2,1,0 → final <strong>AX = 000AH, CX = 0000H</strong>.</li><li><strong>Min of two numbers (8086):</strong> put NUM1 in AL, <code>CMP AL, NUM2</code>, <code>JBE STORE</code> (unsigned NUM1 ≤ NUM2), else <code>MOV AL, NUM2</code>, then <code>STORE: MOV LEAST, AL</code>.</li><li><strong>8087 coprocessor:</strong> needs <strong>maximum mode</strong> so the 8086 and 8087 can share the bus and coordinate ownership (8288 controller + status signals). When the 8086 executes an <strong>ESC</strong> instruction it puts the required coprocessor operation on the bus; the 8087 performs it and asserts <strong>BUSY</strong>; the 8086 uses <strong>WAIT</strong> to test BUSY and waits until the 8087 finishes.</li><li><strong>80486 improvements over 80386:</strong> on-chip 8-KB cache; integrated floating-point unit (in DX versions); 5-stage pipeline / improved execution → higher performance at the same clock.</li><li><strong>8259A interrupt controller (fixed priority):</strong> IR0 highest … IR7 lowest; for requests {IR0, IR3, IR5, IR7} the service order is <strong>IR0, IR3, IR5, IR7</strong>.</li><li><strong>8259 interrupt sequence:</strong> device raises IR → recorded in the Interrupt Request Register → priority resolver picks the highest-priority unmasked request → 8259 asserts <strong>INTR</strong> to the CPU → CPU finishes current instruction and sends the first <strong>INTA</strong> pulse → 8259 marks it in the In-Service Register and supplies the interrupt vector during the next INTA cycle → CPU looks up the vector-table entry for the ISR address → runs the ISR (ends with End-of-Interrupt command).</li><li><strong>8085 interrupts priority:</strong> TRAP (highest) &gt; RST 7.5 &gt; RST 6.5 &gt; RST 5.5 &gt; INTR.</li></ul>
 <h2>8. Review questions (from the slides)</h2>
 <ol><li>Name the five 8085 flags and the 8085 interrupt priority order.</li><li>What are the functions of the BIU and the EU?</li><li>Why does the 8086 use segmented memory?</li><li>Find the physical address for segment 2000H and offset 0345H. <em>(Answer: 2000H×16 + 0345H = 20000H + 0345H = 20345H.)</em></li><li>State two differences between minimum and maximum mode.</li></ol>
+<hr>
+<p>&lt;!-- DIAGRAMS SECTION APPENDED --&gt;</p>
+<h2>Diagrams — Micro</h2>
+<p><strong>Computer block diagram</strong></p>
+<pre><code>   +---------------------------+
+   |          CPU              |
+   |  +-------+  +---------+  |
+   |  |  ALU  |  |Registers|  |
+   |  +-------+  +---------+  |
+   |  | Control Unit |Flags |  |
+   |  +---------------------+  |
+   +----+----------+----------+
+        | address  | data / control
+        v          v
+   +---------------------------+
+   |          Memory           |
+   +---------------------------+
+        buses: address (WHERE), data (WHAT), control (read/write/clock)</code></pre>
+<p><strong>8085 architecture</strong></p>
+<pre><code>  A B C D E H L   SP   PC
+  +---------+  +----+ +---+
+  | registers|  |16b | |16b|
+  +---------+  +----+ +---+
+        |            |
+        v            v
+   [  ALU + flags (S Z AC P CY)  ]    [ Timing &amp; Control ] --- control signals (RD,WR,ALE)
+        ^                                  |
+   8-bit data bus  /  16-bit address bus (AD0-AD7 multiplexed)</code></pre>
+<p><strong>8086: BIU + EU with 6-byte prefetch queue</strong></p>
+<pre><code>+-----------------------------+      +-------------------------------+
+|  BIU (Bus Interface Unit)   |      |  EU (Execution Unit)          |
+|  segment regs CS DS SS ES   |      |  16-bit ALU, flags            |
+|  IP, address adder (20-bit) |      |  AX BX CX DX SP BP SI DI      |
+|  bus control logic          |      |  instruction decoder          |
++-----------------------------+      +-------------------------------+
+        |  fetch ahead                   ^  execute
+        v                                |
+   [ 6-byte instruction queue ] ----------+
+   BIU fetches next instructions while EU executes current  = pipelining</code></pre>
+<p><strong>8086 segmentation — physical address</strong></p>
+<pre><code>segment 1000H  x 16  -&gt;  10000H
+offset              +  1B0FH
+                         ------
+physical address        11B0FH
+(segment x 16 + offset, 20-bit address -&gt; 1 MB)</code></pre>
+<p><strong>8086 flags register (16 bits)</strong></p>
+<pre><code>15 14 13 12 11 10 9  8  7  6  5  4  3  2  1  0
+    O        D  I  T  S  Z  AC    P     CY
+status flags: S Z AC P CY O    control flags: D I T</code></pre>
+<p><strong>Interrupt handling sequence</strong></p>
+<pre><code>Device --IRQ--&gt; CPU finishes current instruction -&gt; save PC/flags/regs
+   -&gt; vector table -&gt; jump to ISR -&gt; service device -&gt; restore -&gt; resume</code></pre>
+<p><strong>Memory interfacing: two 8-bit chips = 16-bit word</strong></p>
+<pre><code>          16-bit data bus
+     +-----------+-----------+
+     |   high byte (D8-D15)  |   low byte (D0-D7) |
+     +-----------+-----------+
+     |  RAM chip 2 (8-bit)   |   RAM chip 1 (8-bit) |
+     +-----------+-----------+
+     address decoder / chip-select (CS), RD/WR to both
+     A0 / BHE selects which byte bank</code></pre>
+<p><strong>Instruction pipeline</strong></p>
+<pre><code>time -&gt;   1     2     3     4     5
+instr1  | F   | D   | E   |     |     |
+instr2        | F   | D   | E   |     |
+instr3              | F   | D   | E   |
+(F=fetch, D=decode, E=execute)</code></pre>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

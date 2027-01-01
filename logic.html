@@ -130,5 +130,63 @@
 <ul><li><strong>Modal operators:</strong> □A ("necessarily A"), ◇A ("possibly A"); duality ◇A ≡ ¬□¬A.</li><li><strong>Kripke frame (W, R):</strong> W = possible worlds, R = accessibility (reachability) relation. <strong>Model:</strong> (W, R, V) with V assigning truth to atoms at each world.</li><li><strong>Semantics:</strong> □A is true at w iff A is true at every v with wRv; ◇A true iff some accessible v makes A true. Validity over frames: truth at all worlds of all models with that frame.</li><li><strong>Normal modal logic K:</strong> Hilbert system with the distribution axiom K: □(A→B)→(□A→□B); necessitation: from theorem A infer □A; plus propositional axioms and MP. Extensions: <strong>T:</strong> reflexive frames + axiom □A→A; <strong>S4:</strong> transitive + □A→□□A; <strong>S5:</strong> equivalence relation + □A→□□A and ◇A→□◇A.</li><li><strong>Tableaux method:</strong> a proof tree for a formula; each node has a set of formulas; <strong>closed</strong> branch has A and ¬A; expand branch by analytic rules (∧ splits, ∨ branches, ¬ pushes in, quantifier rules with fresh constants); if all branches close → unsatisfiable/valid (for refutation). <strong>Free-variable tableaux</strong> use free variables + unification + Skolemisation; <strong>leanTAP</strong> is a concise Prolog implementation of free-variable tableaux for FOL.</li><li><strong>Comparison:</strong> sequent calculus, free-variable tableaux and resolution all are sound and complete proof methods; they differ in how they search and handle quantifiers.</li></ul>
 <hr>
 <p><em>Study tip for the advanced outline: master definitions (syntax/semantics, validity/satisfiability/entailment, soundness/completeness), then the rules of each proof system, then the algorithms (DPLL, resolution, unification, Fourier–Motzkin, BDDs) — most exam questions are "explain X" or "apply Y to this small example".</em></p>
+<hr>
+<p>&lt;!-- DIAGRAMS SECTION APPENDED --&gt;</p>
+<h2>Diagrams — Logic</h2>
+<p><strong>Parse tree of (p → q) ∨ (p ∧ ¬q)</strong></p>
+<pre><code>              ∨
+            /   \
+          →      ∧
+         / \    / \
+        p   q  p   ¬
+                   |
+                   q
+Evaluate: innermost first -&gt; ¬q -&gt; p∧¬q -&gt; p→q -&gt; OR</code></pre>
+<p><strong>Truth-table layout (2 variables)</strong></p>
+<pre><code> p | q | p→q | ¬q | p∧¬q | (p→q)∨(p∧¬q)
+ T | T |  T  |  F |   F  |       T
+ T | F |  F  |  T |   T  |       T
+ F | T |  T  |  F |   F  |       T
+ F | F |  T  |  T |   F  |       T      -&gt; tautology</code></pre>
+<p><strong>Classification tree</strong></p>
+<pre><code> Formula
+   ├── true on all rows  -&gt; TAUTOLOGY
+   ├── false on all rows -&gt; CONTRADICTION
+   └── mixed             -&gt; CONTINGENCY (satisfiable; also not a tautology)</code></pre>
+<p><strong>Inference: modus ponens</strong></p>
+<pre><code> p → q   (premise 1)
+ p       (premise 2)
+ ---------------
+ q       (MP on 1,2)</code></pre>
+<p><strong>Natural deduction proof of p → p</strong></p>
+<pre><code>1.  p              assumption
+2.  p → p          →-intro (discharge assumption 1)</code></pre>
+<p><strong>Sequent proof tree (backward)</strong></p>
+<pre><code>        A ⊢ A       B ⊢ B
+        ----- ∧R   -------
+A,B ⊢ A ∧ B   ...      (leaves are axioms A ⊢ A)
+------------------
+  ⊢ (A ∧ B) → (A ∧ B)    →R</code></pre>
+<p><strong>Quantifier semantics: domain D = {a, b}</strong></p>
+<pre><code>∀x P(x) is true iff P(a) AND P(b) are both true
+∃x P(x) is true iff P(a) OR  P(b) is true
+¬∀x P(x) ≡ ∃x ¬P(x);  ¬∃x P(x) ≡ ∀x ¬P(x)</code></pre>
+<p><strong>Tableau (semantic) for p ∧ ¬p</strong></p>
+<pre><code>        p ∧ ¬p
+        /    \
+       p     ¬p     -&gt; closed branch: both p and ¬p  =&gt; unsatisfiable</code></pre>
+<p><strong>BDD for (p ∨ q)</strong></p>
+<pre><code>        p
+       / \
+      1   q
+         / \
+        0   1     (p=1 -&gt; true; p=0 -&gt; value of q)</code></pre>
+<p><strong>Kripke frame for modal logic</strong></p>
+<pre><code>   w1 ----&gt; w2
+    |  \      ^
+    v   \     |
+   w3 &lt;--+----+
+  Box A true at w1 iff A true at every reachable world (w2, w3)
+  Diamond A true at w1 iff A true at some reachable world</code></pre>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>

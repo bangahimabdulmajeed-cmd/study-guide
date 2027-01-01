@@ -321,5 +321,67 @@ Iteration 3: ...                          → v1.0</code></pre>
 <ul><li>A <strong>prototype</strong> is an early, incomplete model of the system used to clarify requirements and get feedback.</li><li><strong>Types:</strong> <strong>low-fidelity</strong> — paper sketches, storyboards (cheap, fast, easy to change); <strong>medium-fidelity</strong> — wireframes/mock-ups (e.g. Balsamiq style); <strong>high-fidelity</strong> — clickable interactive mock-up close to the real UI (costlier).</li><li><strong>Qualities of a good prototype:</strong> representative of the real system, clear to evaluate, quick and cheap to build/change, focused on the key questions; has a clear purpose.</li><li><strong>Advantages:</strong> discovers requirements early, cheap changes, improves usability, gets user buy-in.</li><li><strong>Disadvantages:</strong> users may think it's finished ("product already done"); effort wasted if thrown away; false expectations if over-promised.</li><li><strong>Throwaway vs evolutionary:</strong> throwaway is discarded after learning; evolutionary grows into the final product.</li></ul>
 <h2>9. Quick revision questions</h2>
 <ol><li>Draw the symbols for a flowchart decision and a DFD data store. ✍</li><li>State three DFD rules. ✍</li><li>Name the 4 attribute kinds in an ERD with one example each. ✍</li><li>What is the difference between a primary key and a foreign key? ✍</li><li>List five UI design principles. ✍</li><li>Compare low-, medium- and high-fidelity prototyping. ✍</li><li>Give one diagram for each: static structure, dynamic interaction, physical deployment. ✍ (class, sequence, deployment)</li></ol>
+<hr>
+<p>&lt;!-- DIAGRAMS SECTION APPENDED --&gt;</p>
+<h2>Diagrams — SAD</h2>
+<p><strong>SDLC phases</strong></p>
+<pre><code>Planning -&gt; Analysis -&gt; Design -&gt; Implementation -&gt; Testing -&gt; Deployment -&gt; Maintenance
+   ^______________________ feedback / iteration (Iterative, Spiral, Agile) _________|</code></pre>
+<p><strong>Waterfall (strict) vs Iterative (loops)</strong></p>
+<pre><code>Waterfall:  [Req] -&gt; [Design] -&gt; [Code] -&gt; [Test] -&gt; [Deliver]   (one pass, late changes costly)
+
+Iterative:  Iter1 [Req-&gt;Design-&gt;Build-&gt;Test] -&gt; working v0.1 + feedback
+            Iter2 [Req-&gt;Design-&gt;Build-&gt;Test] -&gt; working v0.2 + feedback
+            Iter3 ...                        -&gt; working v1.0</code></pre>
+<p><strong>Spiral (4 quadrants per loop)</strong></p>
+<pre><code>        objectives / alternatives    |    risk analysis / prototype
+                 \                   |                   /
+     plan next iteration  &lt;--  SPIRAL  --&gt;  develop &amp; test
+                 /                   |                   \
+        review / plan                |    resolve risk
+Each loop: address the biggest risk first.</code></pre>
+<p><strong>Scrum sprint cycle</strong></p>
+<pre><code>Product Backlog -&gt; Sprint Planning -&gt; Sprint Backlog -&gt; Sprint (2-4 weeks)
+     ^                                         |            daily scrum (15 min)
+     |                                         v
+  Retrospective &lt;- Sprint Review &lt;- Increment (Definition of Done)</code></pre>
+<p><strong>Use-case diagram (library)</strong></p>
+<pre><code>          +----------------------+
+  (Patron) ---------&gt; (Borrow Book)  &lt;&lt;include&gt;&gt; (Check Fine)
+          |              |
+  (Staff) ---------&gt; (Overdue Warning) &lt;&lt;extend&gt;&gt;  (if overdue)
+          +----------------------+</code></pre>
+<p><strong>DFD Level 0 (context)</strong></p>
+<pre><code> [Customer] --order--&gt; (0  Online Shop) --receipt--&gt; [Customer]
+ [Bank] &lt;--payment request--- (0) --payment status--&gt; [Bank]</code></pre>
+<p><strong>DFD Level 1</strong></p>
+<pre><code> [Customer] --order--&gt; (1 Process Order) --&gt; D1 Orders --&gt; (2 Process Payment) --&gt; [Bank]
+                              |                                       ^
+                              v                                       |
+                         (3 Ship Order) &lt;--data-- [Warehouse]      payment OK</code></pre>
+<p><strong>ERD (Event, User, Registration)</strong></p>
+<pre><code>[User] ---&lt; Registration &gt;--- [Event]
+ 1             M            N
+ 1:N user registers many events ; 1:N event has many registrations
+M:N between User and Event resolved by Registration (with grade/status).</code></pre>
+<p><strong>Flowchart (login)</strong></p>
+<pre><code> (Start) -&gt; [Input username/password] -&gt; &lt;valid?&gt; --Yes--&gt; [Show dashboard] -&gt; (End)
+                                            |
+                                           No
+                                            v
+                                    [Show error] --&gt; back to Input</code></pre>
+<p><strong>UML class (simple)</strong></p>
+<pre><code>+--------------+          +--------------+
+|   Student    | 1      * |   Enrolment  |
++--------------+----------+--------------+
+| -id: string  |          | -grade: int  |
+| -name: string|          +--------------+
++--------------+          | +setGrade()  |
+| +register()  |          +--------------+
++--------------+</code></pre>
+<p><strong>Prototyping fidelity ladder</strong></p>
+<pre><code>Low fidelity  ----  Paper sketches / storyboards     (fastest, cheapest)
+Medium        ----  Wireframes / mock-ups
+High          ----  Clickable prototype near real UI  (slowest, most costly)</code></pre>
 <p class="small" style="margin-top:40px"><a href="index.html">← Home</a></p>
 </div></body></html>
